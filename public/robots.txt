@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://quran-alshamela.vercel.app/sitemap.xml
+Sitemap: https://quran.vanitasx.com/sitemap.xml
+

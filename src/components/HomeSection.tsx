@@ -96,35 +96,36 @@ export default function HomeSection({
     <div className="space-y-6 fade-in">
       {/* البوابة الرئيسية */}
       <div
-        className="rounded-3xl p-8 md:p-12 text-center relative overflow-hidden"
+        className="rounded-3xl px-4 py-8 md:p-12 text-center relative overflow-hidden"
         style={{
           background:
-            "linear-gradient(135deg, rgba(26,35,126,0.45) 0%, rgba(13,20,33,0.25) 100%)",
-          border: "1px solid var(--gold)",
+            "radial-gradient(ellipse at top, var(--gold-soft), transparent 75%), var(--panel-solid)",
+          border: "1px solid var(--border)",
         }}
       >
         <div className="bismillah !mb-4">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
         <h2 className="font-headings text-3xl md:text-4xl font-bold gold-text mb-4">
-          أهلاً بك في المصحف الشامل
+          مصحف الشاملة
         </h2>
         <p className="text-[var(--muted)] max-w-xl mx-auto leading-8">
-          اقرأ القرآن الكريم بخط عثماني، واستمع لجميع القرّاء المشهورين، وتأمل التفسير،
-          وابحث في آيات الله بضغطة واحدة.
+          اقرأ القرآن الكريم بالرسم العثماني، واستمع إلى التلاوات،
+          وابحث في الآيات واقرأ تفسيرها.
         </p>
 
-        <div className="flex flex-wrap justify-center gap-3 mt-6">
+        <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-3 mt-6">
+          {lastRead && <button className="btn text-base !py-3" onClick={() => onContinue(lastRead)}>تابع سورة {lastRead.surahName} · آية {lastRead.ayahNumber}</button>}
           <button className="btn text-base !px-7 !py-3" onClick={() => onGoto("surahs")}>
-            📖 ابدأ القراءة
+            فهرس السور
           </button>
           <button className="btn-ghost text-base !px-7 !py-3" onClick={() => onGoto("search")}>
-            🔍 ابحث في القرآن
+            البحث في الآيات
           </button>
         </div>
       </div>
 
       {/* زر تخصيص الصفحة الرئيسية */}
       <div className="flex justify-end">
-        <button className="btn-ghost !py-1 !px-3 text-[11px]" onClick={() => setCustomize((v) => !v)}>
+        <button aria-expanded={customize} className="btn-ghost !py-3 !px-4 text-sm" onClick={() => setCustomize((v) => !v)}>
           {customize ? "✕ إنهاء التخصيص" : "⚙ تخصيص الصفحة"}
         </button>
       </div>
@@ -152,19 +153,7 @@ export default function HomeSection({
       )}
 
       {/* متابعة القراءة */}
-      {lastRead && (
-        <div className="card card-hover flex items-center justify-between flex-wrap gap-4">
-          <div>
-            <p className="text-xs text-[var(--muted)] mb-1">📍 آخر قراءة</p>
-            <p className="font-headings text-xl font-bold text-[var(--gold)]">
-              سورة {lastRead.surahName} — آية {lastRead.ayahNumber}
-            </p>
-          </div>
-          <button className="btn" onClick={() => onContinue(lastRead)}>
-            متابعة القراءة ←
-          </button>
-        </div>
-      )}
+
 
       {/* إحصاءات القراءة + الورد اليومي */}
       {isVisible("stats") && <StatsCard stats={stats} goal={dailyGoal} onGoal={onGoal} />}
@@ -261,3 +250,5 @@ export default function HomeSection({
     </div>
   );
 }
+
+

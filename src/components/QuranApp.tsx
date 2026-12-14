@@ -169,11 +169,13 @@ export default function QuranApp() {
   }, []);
 
   // == فتح سورة ==
+  const latestRequest = useRef(0);
   const openSurah = useCallback(
     async (surahNumber: number, ayahNumber?: number) => {
       const meta = surahData.find((s) => s.number === surahNumber);
       if (!meta) return;
 
+      const request = ++latestRequest.current;
       setSurah(meta);
       setAyahs([]);
       setLoadingAyahs(true);
@@ -190,6 +192,7 @@ export default function QuranApp() {
 
       try {
         const verses = await fetchSurahVerses(surahNumber);
+        if (request !== latestRequest.current) return;
         setAyahs(verses);
         setLoadingAyahs(false);
         if (ayahNumber) {
@@ -198,6 +201,7 @@ export default function QuranApp() {
           setScrollToAyah(null);
         }
       } catch (e) {
+        if (request !== latestRequest.current) return;
         setLoadingAyahs(false);
         setAyahs([]);
         console.error(e);
@@ -500,11 +504,8 @@ export default function QuranApp() {
           {/* زر الدعم العائم — نسخة الويب فقط */}
           {isWebClient && <KofiWidget />}
 
-          <footer className="border-t border-[var(--border)] py-10 text-center">
+          <footer className="border-t border-[var(--border)] px-4 py-10 text-center">
             <p className="font-headings text-xl mb-2 text-[var(--gold)]">صدق الله العظيم</p>
-            <p className="text-sm text-[var(--muted)]">
-              صنع بإتقان من <span className="text-[var(--gold)] font-bold">عمر</span> 🌟
-            </p>
             {isWebClient && (
               <p className="mt-2">
                 <a
@@ -521,6 +522,17 @@ export default function QuranApp() {
             <p className="mt-3 text-xs text-[var(--muted)] opacity-70">
               الآيات بخط عثماني من مصادر موثوقة | التلاوات من MP3Quran | التفاسير من مجمع الملك فهد
             </p>
+            <section aria-label="معلومات المطور" className="mx-auto mt-6 mb-24 flex max-w-xl items-center justify-center gap-4 rounded-3xl border border-[var(--border)] bg-[var(--panel)] p-5 flex-wrap">
+              <img loading="lazy" referrerPolicy="no-referrer" width="72" height="72" className="rounded-full border-2 border-[var(--gold)]" alt="عمر" src="https://2.gravatar.com/avatar/a056087811c9ef1e35142b749a09b0d049e7f696b5048b8c6edbe9d65aa5bc2f?size=144&d=initials" />
+              <div className="sm:text-right">
+                <h2 className="font-headings text-2xl font-bold">عمر · مطوّر مصحف الشاملة</h2>
+                <div dir="ltr" className="flex justify-center gap-4 text-sm underline underline-offset-4 flex-wrap">
+                  <a className="py-3" href="https://gravatar.com/omar705fd1fea64" target="_blank" rel="me noopener noreferrer">Gravatar ↗</a>
+                  <a className="py-3" href="https://github.com/sovereignempirex-ux" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                  <a className="py-3" href="https://vanitasx.com/" target="_blank" rel="noopener noreferrer">VanitasX ↗</a>
+                </div>
+              </div>
+            </section>
           </footer>
 
           {surah && (
@@ -595,3 +607,4 @@ export default function QuranApp() {
     </>
   );
 }
+

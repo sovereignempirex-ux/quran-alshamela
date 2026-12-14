@@ -22,7 +22,7 @@ const scheherazade = Scheherazade_New({
   display: "swap",
 });
 
-const site = "https://quran-alshamela.vercel.app/";
+const site = "https://quran.vanitasx.com/";
 const title = "مصحف الشاملة | قراءة القرآن الكريم والاستماع إلى التلاوات والتفسير";
 const description = "اقرأ سور القرآن الكريم، واستمع إلى تلاوات القرّاء، وابحث في الآيات وراجع تفسيرها. تابع ختمتك واحفظ سورك المفضلة واستكشف ترجمات المعاني.";
 const schema = {
@@ -86,4 +86,5 @@ export default function RootLayout({
     </html>
   );
 }
+
 
