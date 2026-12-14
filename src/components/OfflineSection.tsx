@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { AppSettings, SurahMeta } from "@/lib/types";
 import { surahData } from "@/lib/surahData";
@@ -62,7 +63,7 @@ export default function OfflineSection({
       return true;
     } catch (e) {
       console.error(e);
-      onToast(`⚠ تعذر تنزيل سورة ${s.name} — تحقق من الاتصال`);
+      onToast(`تعذر تنزيل سورة ${s.name} — تحقق من الاتصال`);
       return false;
     } finally {
       setDownloading(null);
@@ -75,7 +76,7 @@ export default function OfflineSection({
     cancelRef.current = false;
     const pending = list.filter((s) => !downloaded.has(s.number));
     if (!pending.length) {
-      onToast("✓ كل السور المحددة محفوظة محلياً");
+      onToast("كل السور المحددة محفوظة محلياً");
       return;
     }
     setQueueProgress({ done: 0, total: pending.length });
@@ -88,8 +89,8 @@ export default function OfflineSection({
     }
     setDownloading(null);
     setQueueProgress({ done: 0, total: 0 });
-    if (cancelRef.current) onToast("⏸ أُوقفت قائمة التنزيل");
-    else onToast(`✅ اكتمل تنزيل ${toEasternNumbers(ok)} سورة — تعمل الآن بدون نت`);
+    if (cancelRef.current) onToast("أُوقفت قائمة التنزيل");
+    else onToast(`اكتمل تنزيل ${toEasternNumbers(ok)} سورة — تعمل الآن بدون نت`);
   };
 
   const removeOne = async (n: number) => {
@@ -104,7 +105,7 @@ export default function OfflineSection({
     await deleteOfflineReciter(reciter);
     await refresh();
     onAudioChanged();
-    onToast("🗑 حُذفت تلاوات هذا القارئ من جهازك");
+    onToast("حُذفت تلاوات هذا القارئ من جهازك");
   };
 
   const playingNow = downloading !== null;
@@ -112,7 +113,7 @@ export default function OfflineSection({
 
   return (
     <div className="fade-in-up">
-      <h2 className="section-title mb-1">📴 التلاوات بدون نت</h2>
+      <h2 className="section-title mb-1"><MiniIcon name="offline" /> التلاوات بدون نت</h2>
       <p className="text-sm text-[var(--muted)] mb-5">
         نزّل تلاوات قارئك المفضل على جهازك مرة واحدة، ثم استخدم التطبيق{" "}
         <span className="text-[var(--gold)] font-bold">دون إنترنت إطلاقاً</span> —
@@ -149,17 +150,17 @@ export default function OfflineSection({
             disabled={playingNow || allDone}
             onClick={() => downloadMany(surahData)}
           >
-            {allDone ? "✅ المصحف كامل محفوظ" : "⬇ نزّل المصحف كاملاً (١١٤ سورة)"}
+            {allDone ? <><MiniIcon name="check" /> المصحف كامل محفوظ</> : <><MiniIcon name="download" /> نزّل المصحف كاملاً (١١٤ سورة)</>}
           </button>
           {playingNow && (
             <button
               className="btn-ghost !py-2 text-sm"
               onClick={() => {
                 cancelRef.current = true;
-                onToast("⏸ سيُوقَف التنزيل بعد السورة الحالية");
+                onToast("سيُوقَف التنزيل بعد السورة الحالية");
               }}
             >
-              ⏸ إيقاف قائمة التنزيل
+              <MiniIcon name="pause" /> إيقاف قائمة التنزيل
             </button>
           )}
           <button
@@ -167,7 +168,7 @@ export default function OfflineSection({
             disabled={playingNow}
             onClick={() => setConfirmClear(true)}
           >
-            🗑 حذف تلاوات هذا القارئ
+            <MiniIcon name="trash" /> حذف تلاوات هذا القارئ
           </button>
         </div>
 
@@ -177,7 +178,7 @@ export default function OfflineSection({
             <div className="flex justify-between text-xs mb-1.5">
               <span className="text-[var(--gold)] font-bold">
                 {downloading !== null
-                  ? `⬇ جاري: سورة ${surahData.find((s) => s.number === downloading)?.name}`
+                  ? `جاري: سورة ${surahData.find((s) => s.number === downloading)?.name}`
                   : "..."}
               </span>
               <span className="text-[var(--muted)]">
@@ -197,7 +198,7 @@ export default function OfflineSection({
 
         {storage.quota > 0 && (
           <p className="text-[11px] text-[var(--muted)] mt-3">
-            💾 مساحة جهازك المتاحة للتطبيق: {formatBytes(storage.usage)} مستخدمة من{" "}
+            <MiniIcon name="download" /> مساحة جهازك المتاحة للتطبيق: {formatBytes(storage.usage)} مستخدمة من{" "}
             {formatBytes(storage.quota)}
           </p>
         )}
@@ -222,9 +223,9 @@ export default function OfflineSection({
                 </p>
                 <p className="text-[10px] text-[var(--muted)]">
                   {isDone
-                    ? `✓ محفوظة (${formatBytes(size)})`
+                    ? `محفوظة (${formatBytes(size)})`
                     : isDownloading
-                    ? "⬇ جاري التنزيل..."
+                    ? <><MiniIcon name="download" /> جاري التنزيل...</>
                     : "غير محفوظة"}
                 </p>
               </div>
@@ -236,7 +237,7 @@ export default function OfflineSection({
                   title="حذف من الجهاز"
                   onClick={() => removeOne(s.number)}
                 >
-                  🗑
+                  <MiniIcon name="trash" label="حذف" />
                 </button>
               ) : (
                 <button
@@ -244,7 +245,7 @@ export default function OfflineSection({
                   disabled={playingNow}
                   onClick={() => downloadOne(s)}
                 >
-                  ⬇ نزّل
+                  <MiniIcon name="download" /> نزّل
                 </button>
               )}
             </div>
@@ -257,7 +258,7 @@ export default function OfflineSection({
         <>
           <div className="modal-backdrop" onClick={() => setConfirmClear(false)} />
           <div className="modal-box right-1/2 translate-x-1/2 top-1/3 w-[min(92vw,380px)] p-6 text-center">
-            <p className="text-lg mb-2">🗑 حذف تلاوات القارئ؟</p>
+            <p className="text-lg mb-2"><MiniIcon name="trash" /> حذف تلاوات القارئ؟</p>
             <p className="text-sm text-[var(--muted)] mb-5">
               سيُحذف كل ملفات تلاوة <span className="text-[var(--gold)] font-bold">{reciterInfo.name}</span>{" "}
               المحفوظة على جهازك ({toEasternNumbers(downloadedCount)} سورة). يمكنك

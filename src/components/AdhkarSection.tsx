@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { adhkarGroups, type DhkarGroup } from "@/lib/adhkar";
 import { asmaHusna } from "@/lib/asma";
@@ -8,7 +9,7 @@ import { toEasternNumbers } from "@/lib/utils";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
 
 // ============================================================
-// قسم الأذكار 📿 — أذكار الصباح والمساء والنوم والاستيقاظ
+// قسم الأذكار  — أذكار الصباح والمساء والنوم والاستيقاظ
 // + سيد الاستغفار + دعاء الختمة + أسماء الله الحسنى (99)
 // كلها أوفلاين بعدّاد تنفيذ يومي لكل ذكر
 // ============================================================
@@ -55,7 +56,7 @@ export default function AdhkarSection({ onToast }: AdhkarSectionProps) {
       const all = group.items.every(
         (_, i) => (progress[`${group.id}:${i}`] || 0) >= group.items[i].count || i === itemIndex
       );
-      if (all) onToast("✨ أتممت " + group.title + " — تقبل الله منك");
+      if (all) onToast("أتممت " + group.title + " — تقبل الله منك");
     }
   };
 
@@ -70,13 +71,13 @@ export default function AdhkarSection({ onToast }: AdhkarSectionProps) {
           className={`!py-2 !px-6 text-sm ${tab === "adhkar" ? "btn" : "btn-ghost"}`}
           onClick={() => setTab("adhkar")}
         >
-          📿 الأذكار
+          <MiniIcon name="beads" /> الأذكار
         </button>
         <button
           className={`!py-2 !px-6 text-sm ${tab === "asma" ? "btn" : "btn-ghost"}`}
           onClick={() => setTab("asma")}
         >
-          🌟 أسماء الله الحسنى
+          <MiniIcon name="spark" /> أسماء الله الحسنى
         </button>
       </div>
 
@@ -111,8 +112,8 @@ export default function AdhkarSection({ onToast }: AdhkarSectionProps) {
                 }`}
                 onClick={() => setGroupIdx(i)}
               >
-                {g.icon} {g.title}
-                {doneCount(g) === g.items.length && " ✓"}
+                <MiniIcon name={g.icon} /> {g.title}
+                {doneCount(g) === g.items.length && " "}
               </button>
             ))}
           </div>
@@ -133,7 +134,7 @@ export default function AdhkarSection({ onToast }: AdhkarSectionProps) {
                 >
                   <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
                     <h3 className="font-headings font-bold text-[var(--gold)] text-sm">
-                      {done && "✓ "}
+                      {done && " "}
                       {item.title}
                     </h3>
                     {item.count > 1 && (
@@ -146,7 +147,7 @@ export default function AdhkarSection({ onToast }: AdhkarSectionProps) {
                     {item.text}
                   </p>
                   {item.source && (
-                    <p className="text-[11px] text-[var(--muted)] mt-2 opacity-75">✦ {item.source}</p>
+                    <p className="text-[11px] text-[var(--muted)] mt-2 opacity-75"><MiniIcon name="spark" /> {item.source}</p>
                   )}
                   {/* العدّاد */}
                   <div className="mt-3 flex items-center gap-3">
@@ -156,7 +157,7 @@ export default function AdhkarSection({ onToast }: AdhkarSectionProps) {
                       disabled={done}
                     >
                       {done
-                        ? "أتممته ✓"
+                        ? <>أتممته <MiniIcon name="check" /></>
                         : item.count > 1
                         ? `عدّ (${toEasternNumbers(cur)}/${toEasternNumbers(item.count)}) +`
                         : "أتممته +"}
@@ -231,7 +232,7 @@ function AsmaGrid() {
         <p className="text-center text-[var(--muted)] text-sm py-10">لا نتائج مطابقة</p>
       )}
       <p className="text-center text-[11px] text-[var(--muted)] opacity-60 mt-4">
-        💡 اضغط الاسم لعرض معناه
+        <MiniIcon name="spark" /> اضغط الاسم لعرض معناه
       </p>
     </div>
   );

@@ -111,7 +111,7 @@ export async function applyAppUpdate(
   ).Capacitor;
   if (Cap?.isNativePlatform?.() && check.zipUrl) {
     try {
-      onEvent("⬇ جاري تنزيل التحديث...");
+      onEvent("جاري تنزيل التحديث...");
       const mod = (await import("@capgo/capacitor-updater")) as unknown as {
         CapacitorUpdater: {
           download: (o: { url: string; version: string }) => Promise<unknown>;
@@ -120,7 +120,7 @@ export async function applyAppUpdate(
       };
       const { download, reload } = mod.CapacitorUpdater;
       await download({ url: check.zipUrl, version: `v${check.latest}` });
-      onEvent("✅ حُمّل التحديث — جاري إعادة التشغيل...");
+      onEvent("حُمّل التحديث — جاري إعادة التشغيل...");
       await reload();
       return true;
     } catch (e) {

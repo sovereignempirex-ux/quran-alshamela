@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { surahData } from "@/lib/surahData";
 import { dayKey, getDay, type StatsData } from "@/lib/stats";
@@ -94,7 +95,7 @@ export default function KhatmaPlanCard({ stats, onOpenSurah }: KhatmaPlanCardPro
     }
     const remaining = derived.daily - derived.readToday;
     try {
-      const n = new Notification("📖 ورد ختمتك اليوم", {
+      const n = new Notification("ورد ختمتك اليوم", {
         body: `باقي ${remaining} آية — سورة ${surahData.find((s) => s.number === derived.from.surah)?.name}، آية ${derived.from.ayah}`,
         silent: true,
         tag: "khatma-plan",
@@ -116,17 +117,17 @@ export default function KhatmaPlanCard({ stats, onOpenSurah }: KhatmaPlanCardPro
   const toggleRemind = async () => {
     if (!remind) {
       if (typeof Notification === "undefined") {
-        setNotifNote("⚠ التنبيهات غير مدعومة على جهازك");
+        setNotifNote("التنبيهات غير مدعومة على جهازك");
         return;
       }
       if (Notification.permission !== "granted") {
         const perm = await Notification.requestPermission();
         if (perm !== "granted") {
-          setNotifNote("⚠ رفضت صلاحية التنبيهات");
+          setNotifNote("رفضت صلاحية التنبيهات");
           return;
         }
       }
-      setNotifNote("✓ سنعلمك يومياً بعد العصر إن لم تُكمل وردك");
+      setNotifNote("سنعلمك يومياً بعد العصر إن لم تُكمل وردك");
     } else {
       setNotifNote("");
     }
@@ -136,7 +137,7 @@ export default function KhatmaPlanCard({ stats, onOpenSurah }: KhatmaPlanCardPro
   if (!plan || !derived) {
     return (
       <div className="card !p-6">
-        <h3 className="section-title !text-xl mb-2">📅 خطة ختمة القرآن</h3>
+        <h3 className="section-title !text-xl mb-2"><MiniIcon name="calendar" /> خطة ختمة القرآن</h3>
         <p className="text-sm text-[var(--muted)] mb-4">
           حدّد مدة ختمك وسنوزّع آيات القرآن على أيامك تلقائياً — وورد اليوم محسوب بالسورة والآية.
         </p>
@@ -148,7 +149,7 @@ export default function KhatmaPlanCard({ stats, onOpenSurah }: KhatmaPlanCardPro
           ))}
         </div>
         <p className="text-[11px] text-[var(--muted)] mt-3">
-          💡 15 يوماً ≈ 416 آية يومياً · 30 يوماً ≈ صفحة ونصف… حدّد بما يناسبك
+          <MiniIcon name="spark" /> 15 يوماً ≈ 416 آية يومياً · 30 يوماً ≈ صفحة ونصف… حدّد بما يناسبك
         </p>
       </div>
     );
@@ -157,7 +158,7 @@ export default function KhatmaPlanCard({ stats, onOpenSurah }: KhatmaPlanCardPro
   if (derived.finished) {
     return (
       <div className="card !p-6 text-center">
-        <p className="text-4xl mb-3">🎉</p>
+        <p className="text-4xl mb-3"><MiniIcon name="check" /></p>
         <h3 className="section-title !text-xl mb-2">انتهت مدة الخطة!</h3>
         <p className="text-sm text-[var(--muted)] mb-4">
           إن أكملت الختمة فبارك الله فيك — وإن انقطعت فابدأ خطة جديدة وواصل.
@@ -177,14 +178,14 @@ export default function KhatmaPlanCard({ stats, onOpenSurah }: KhatmaPlanCardPro
   return (
     <div className="card !p-6">
       <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
-        <h3 className="section-title !text-xl">📅 خطة ختمة القرآن</h3>
+        <h3 className="section-title !text-xl"><MiniIcon name="calendar" /> خطة ختمة القرآن</h3>
         <button
           className="btn-ghost !py-1 !px-3 text-[11px]"
           onClick={() => {
             if (confirm("إلغاء خطة الختمة الحالية؟")) planLS.setValue(null);
           }}
         >
-          ✕ إلغاء الخطة
+          <MiniIcon name="close" /> إلغاء الخطة
         </button>
       </div>
 
@@ -232,7 +233,7 @@ export default function KhatmaPlanCard({ stats, onOpenSurah }: KhatmaPlanCardPro
 
       {/* التذكير اليومي */}
       <div className="mt-4 pt-4 border-t border-[var(--border)] flex items-center justify-between gap-2 flex-wrap">
-        <span className="text-sm text-[var(--muted)]">🔔 تذكير يومي (إشعار صامت)</span>
+        <span className="text-sm text-[var(--muted)]"><MiniIcon name="bell" /> تذكير يومي (إشعار صامت)</span>
         <button
           onClick={toggleRemind}
           className={`px-4 py-1.5 rounded-full text-xs border transition-all ${

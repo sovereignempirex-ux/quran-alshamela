@@ -23,7 +23,7 @@ export const adhkarGroups: DhkarGroup[] = [
   {
     id: "morning",
     title: "أذكار الصباح",
-    icon: "🌅",
+    icon: "sun",
     when: "بعد صلاة الفجر إلى الضحى",
     items: [
       {
@@ -79,7 +79,7 @@ export const adhkarGroups: DhkarGroup[] = [
   {
     id: "evening",
     title: "أذكار المساء",
-    icon: "🌙",
+    icon: "moon",
     when: "بعد صلاة العصر إلى المغرب",
     items: [
       {
@@ -129,7 +129,7 @@ export const adhkarGroups: DhkarGroup[] = [
   {
     id: "sleep",
     title: "أذكار النوم",
-    icon: "🛏",
+    icon: "moon",
     when: "عند الاستعداد للنوم",
     items: [
       {
@@ -167,7 +167,7 @@ export const adhkarGroups: DhkarGroup[] = [
   {
     id: "wake",
     title: "أذكار الاستيقاظ",
-    icon: "🌄",
+    icon: "sun",
     when: "عند الصحو من النوم",
     items: [
       {
@@ -193,7 +193,7 @@ export const adhkarGroups: DhkarGroup[] = [
   {
     id: "khatma",
     title: "دعاء ختم القرآن",
-    icon: "✨",
+    icon: "spark",
     when: "عند إتمام الختمة",
     items: [
       {

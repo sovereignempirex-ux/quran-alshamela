@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useState } from "react";
 import type { TafsirItem } from "@/lib/types";
 import { fetchTafsir } from "@/lib/api";
@@ -74,7 +75,7 @@ export default function TafsirModal({
         {/* رأس النافذة */}
         <div className="flex items-center justify-between gap-2 p-4 flex-wrap border-b border-[var(--border)]">
           <h3 className="font-headings font-bold text-lg text-[var(--gold)]">
-            🧠 تفسير الآية {toEasternNumbers(ayah)}
+            <MiniIcon name="book" /> تفسير الآية {toEasternNumbers(ayah)}
           </h3>
 
           <div className="flex items-center gap-2">
@@ -94,7 +95,7 @@ export default function TafsirModal({
               onClick={onClose}
               title="إغلاق"
             >
-              ✕
+              <MiniIcon name="close" label="إغلاق" />
             </button>
           </div>
         </div>
@@ -118,12 +119,12 @@ export default function TafsirModal({
               {/* ملاحظة شخصية تُخزَّن في دفتري */}
               <div className="mt-4 pt-4 border-t border-[var(--border)]">
                 {noteSaved ? (
-                  <p className="text-xs text-[var(--gold)]">✓ حُفظت الملاحظة في دفترك 📓</p>
+                  <p className="text-xs text-[var(--gold)]"><MiniIcon name="check" /> حُفظت الملاحظة في دفترك <MiniIcon name="book" /></p>
                 ) : (
                   <>
                     <details>
                       <summary className="text-xs text-[var(--gold)] cursor-pointer mb-2">
-                        📌 أضف ملاحظة على هذه الآية
+                        <MiniIcon name="bookmark" /> أضف ملاحظة على هذه الآية
                       </summary>
                       <textarea
                         className="input w-full text-sm !py-2"

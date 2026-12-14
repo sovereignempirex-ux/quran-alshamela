@@ -1,10 +1,11 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { extractRoot, searchRoots, ROOTS_COUNT } from "@/lib/rootWords";
 
 // ============================================================
-// قاموس جذور الكلمات 💎 — اضغط كلمة في المصحف (نقر مزدوج)
+// قاموس جذور الكلمات  — اضغط كلمة في المصحف (نقر مزدوج)
 // أو اكتب أي كلمة → الجذر والمعنى (محلياً بالكامل)
 // ============================================================
 
@@ -32,9 +33,9 @@ export default function WordDictionaryModal({ initialWord = "", onClose }: DictM
       <div className="modal-backdrop" onClick={onClose} />
       <div className="modal-box right-1/2 translate-x-1/2 top-1/2 -translate-y-1/2 w-[min(94vw,560px)] max-h-[86vh] flex flex-col p-5 md:p-6">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="section-title !text-xl">📖 قاموس جذور الكلمات</h3>
+          <h3 className="section-title !text-xl"><MiniIcon name="book" /> قاموس جذور الكلمات</h3>
           <button className="btn-ghost !px-3 !py-1 text-xs" onClick={onClose}>
-            ✕
+            <MiniIcon name="close" label="إغلاق" />
           </button>
         </div>
 
@@ -93,7 +94,7 @@ export default function WordDictionaryModal({ initialWord = "", onClose }: DictM
           ) : (
             <div className="text-center py-6">
               <p className="text-sm text-[var(--muted)] leading-8">
-                ✨ اضغط <b className="text-[var(--gold)]">نقرة مزدوجة</b> على أي كلمة في المصحف
+                <MiniIcon name="spark" /> اضغط <b className="text-[var(--gold)]">نقرة مزدوجة</b> على أي كلمة في المصحف
                 <br />
                 لعرض جذرها ومعناها فوراً هنا
               </p>

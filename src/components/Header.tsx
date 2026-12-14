@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useRef, useState } from "react";
 import type { AppSettings, LastRead, SectionId } from "@/lib/types";
 import { gregorianToday, hijriToday, toEasternNumbers } from "@/lib/utils";
@@ -9,18 +10,18 @@ import UpdateButton from "@/components/UpdateButton";
 import AiAssistantModal from "@/components/AiAssistantModal";
 
 const BASE_TABS: { id: SectionId; label: string; icon: string }[] = [
-  { id: "home", label: "الرئيسية", icon: "🏠" },
-  { id: "surahs", label: "السور", icon: "📖" },
-  { id: "search", label: "البحث", icon: "🔍" },
-  { id: "favorites", label: "المفضلة", icon: "❤️" },
-  { id: "adhkar", label: "الأذكار", icon: "📿" },
-  { id: "offline", label: "بدون نت", icon: "📴" },
+  { id: "home", label: "الرئيسية", icon: "home" },
+  { id: "surahs", label: "السور", icon: "book" },
+  { id: "search", label: "البحث", icon: "search" },
+  { id: "favorites", label: "المفضلة", icon: "heart" },
+  { id: "adhkar", label: "الأذكار", icon: "beads" },
+  { id: "offline", label: "بدون نت", icon: "offline" },
 ];
 
 const DOWNLOAD_TAB: { id: SectionId; label: string; icon: string } = {
   id: "downloads",
   label: "تنزيل التطبيق",
-  icon: "📥",
+  icon: "download",
 };
 
 interface HeaderProps {
@@ -66,7 +67,7 @@ export default function Header({
             onClick={() => onSection("home")}
             className="flex items-center gap-2 cursor-pointer"
           >
-            <span className="text-2xl">📖</span>
+            <span className="text-2xl"><MiniIcon name="book" /></span>
             <span className="font-headings text-2xl font-bold gold-text">
               القرآن الكريم
             </span>
@@ -82,17 +83,17 @@ export default function Header({
             {/* زر التابع للقراءة */}
             {lastRead && (
               <button className="btn !py-1.5 text-xs" onClick={() => onContinue(lastRead)}>
-                ⏮ متابعة: {lastRead.surahName} {lastRead.ayahNumber}
+                <MiniIcon name="prev" /> متابعة: {lastRead.surahName} {lastRead.ayahNumber}
               </button>
             )}
 
             {/* زر المساعد الذكي — في كل المنصات */}
             <button
               className="btn-ghost !px-3 !py-1.5"
-              title="🤖 المساعد الذكي القرآني — مجاني"
+              title="المساعد الذكي القرآني — مجاني"
               onClick={() => setAiOpen(true)}
             >
-              🤖
+              <MiniIcon name="spark" label="المساعد" />
             </button>
 
             {/* زر التحديث — يظهر داخل EXE و APK فقط (وليس الويب) */}
@@ -105,9 +106,9 @@ export default function Header({
                 target="_blank"
                 rel="noopener noreferrer"
                 className="btn !py-1.5 text-xs !bg-[#54b2c7] !text-white !border-[#54b2c7] hover:opacity-90"
-                title="ادعمنا على Ko-fi ☕"
+                title="ادعمنا على Ko-fi "
               >
-                ☕ ادعمنا
+                <MiniIcon name="cup" /> ادعمنا
               </a>
             )}
             <button
@@ -121,14 +122,14 @@ export default function Header({
                 }))
               }
             >
-              {settings.theme === "dark" ? "☀️" : settings.theme === "light" ? "🌙" : "⏰"}
+              {settings.theme === "dark" ? <><MiniIcon name="sun" label="الوضع النهاري" /></> : settings.theme === "light" ? <><MiniIcon name="moon" label="الوضع الليلي" /></> : <><MiniIcon name="clock" label="تلقائي" /></>}
             </button>
             <button
               className="btn-ghost !px-3 !py-1.5"
               title="الإعدادات"
               onClick={() => setShowSettings((v) => !v)}
             >
-              ⚙️
+              <MiniIcon name="settings" label="الإعدادات" />
             </button>
           </div>
         </div>
@@ -145,7 +146,7 @@ export default function Header({
                   : "bg-[var(--panel)] text-[var(--muted)] border-[var(--border)] hover:text-[var(--text)] hover:border-[var(--gold)]"
               }`}
             >
-              <span className="ml-1">{t.icon}</span>
+              <span className="ml-1"><MiniIcon name={t.icon} /></span>
               {t.label}
             </button>
           ))}
@@ -217,7 +218,7 @@ function SettingsPanelInner({
     a.download = `quran-alshamela-backup-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    setBackupNote("✓ تم تنزيل ملف النسخة الاحتياطية");
+    setBackupNote("تم تنزيل ملف النسخة الاحتياطية");
   };
 
   const importBackup = (file: File) => {
@@ -233,12 +234,12 @@ function SettingsPanelInner({
           }
         }
         if (!restored) {
-          setBackupNote("⚠ الملف لا يحتوي بيانات التطبيق");
+          setBackupNote("الملف لا يحتوي بيانات التطبيق");
           return;
         }
         window.location.reload(); // إعادة التحميل لتطبيق البيانات فوراً
       } catch {
-        setBackupNote("⚠ ملف غير صالح");
+        setBackupNote("ملف غير صالح");
       }
     };
     reader.readAsText(file);
@@ -266,7 +267,7 @@ function SettingsPanelInner({
 
   return (
     <div>
-      <h3 className="section-title text-lg mb-3">⚙️ الإعدادات</h3>
+      <h3 className="section-title text-lg mb-3"><MiniIcon name="settings" /> الإعدادات</h3>
 
       <Row label="المظهر">
         <div className="flex gap-2">
@@ -280,7 +281,7 @@ function SettingsPanelInner({
                   : "border-[var(--border)] text-[var(--muted)]"
               }`}
             >
-              {t === "dark" ? "🌙 ليلي" : t === "light" ? "☀️ نهاري" : "⏰ تلقائي"}
+              {t === "dark" ? <><MiniIcon name="moon" /> ليلي</> : t === "light" ? <><MiniIcon name="sun" /> نهاري</> : <><MiniIcon name="clock" /> تلقائي</>}
             </button>
           ))}
         </div>
@@ -301,7 +302,7 @@ function SettingsPanelInner({
       </Row>
 
       {/* الثيم اللوني الجاهز */}
-      <Row label="🎨 الثيم اللوني">
+      <Row label="الثيم اللوني">
         <div className="flex gap-1.5 flex-wrap justify-end">
           {(
             [
@@ -328,28 +329,28 @@ function SettingsPanelInner({
         </div>
       </Row>
 
-      <Row label="🔊 صوت النقر">
+      <Row label="صوت النقر">
         <Toggle
           on={settings.clickSound}
           onToggle={() => onSettings((p) => ({ ...p, clickSound: !p.clickSound }))}
         />
       </Row>
 
-      <Row label="📳 اهتزاز اللمس (هاتف)">
+      <Row label="اهتزاز اللمس (هاتف)">
         <Toggle
           on={settings.haptics}
           onToggle={() => onSettings((p) => ({ ...p, haptics: !p.haptics }))}
         />
       </Row>
 
-      <Row label="♿ تباين عالٍ (وضوح أكبر)">
+      <Row label="تباين عالٍ (وضوح أكبر)">
         <Toggle
           on={settings.highContrast}
           onToggle={() => onSettings((p) => ({ ...p, highContrast: !p.highContrast }))}
         />
       </Row>
 
-      <Row label="🔤 خط مبسط ومسافات واسعة">
+      <Row label="خط مبسط ومسافات واسعة">
         <Toggle
           on={settings.simpleFont}
           onToggle={() => onSettings((p) => ({ ...p, simpleFont: !p.simpleFont }))}
@@ -406,11 +407,11 @@ function SettingsPanelInner({
               : "border-[var(--border)] text-[var(--muted)]"
           }`}
         >
-          {settings.memorize ? "🧠 يعمل" : "معطّل"}
+          {settings.memorize ? <><MiniIcon name="book" /> يعمل</> : "معطّل"}
         </button>
       </Row>
 
-      <Row label="🎨 تلوين التجويد">
+      <Row label="تلوين التجويد">
         <button
           onClick={() => onSettings((p) => ({ ...p, showTajweed: !p.showTajweed }))}
           className={`px-4 py-1.5 rounded-full text-xs border transition-all ${
@@ -419,11 +420,11 @@ function SettingsPanelInner({
               : "border-[var(--border)] text-[var(--muted)]"
           }`}
         >
-          {settings.showTajweed ? "🎨 مفعّل" : "معطّل"}
+          {settings.showTajweed ? <><MiniIcon name="settings" /> مفعّل</> : "معطّل"}
         </button>
       </Row>
 
-      <Row label="🚫 مضاد السكون (شاشة لا تنام)">
+      <Row label="مضاد السكون (شاشة لا تنام)">
         <div className="flex items-center gap-2">
           <button
             onClick={() => onSettings((p) => ({ ...p, keepAwake: !p.keepAwake }))}
@@ -433,12 +434,12 @@ function SettingsPanelInner({
                 : "border-[var(--border)] text-[var(--muted)]"
             }`}
           >
-            {settings.keepAwake ? "💡 يعمل" : "معطّل"}
+            {settings.keepAwake ? <><MiniIcon name="spark" /> يعمل</> : "معطّل"}
           </button>
         </div>
       </Row>
 
-      <Row label="🛋 وضع الراحة (راحة العين)">
+      <Row label="وضع الراحة (راحة العين)">
         <button
           onClick={() => onSettings((p) => ({ ...p, comfort: !p.comfort }))}
           className={`px-4 py-1.5 rounded-full text-xs border transition-all ${
@@ -447,18 +448,18 @@ function SettingsPanelInner({
               : "border-[var(--border)] text-[var(--muted)]"
           }`}
         >
-          {settings.comfort ? "☕ مفعّل" : "معطّل"}
+          {settings.comfort ? <><MiniIcon name="cup" /> مفعّل</> : "معطّل"}
         </button>
       </Row>
 
-      <Row label="🌅 سطوع تلقائي (ليلاً دافئ)">
+      <Row label="سطوع تلقائي (ليلاً دافئ)">
         <Toggle
           on={settings.autoWarm}
           onToggle={() => onSettings((p) => ({ ...p, autoWarm: !p.autoWarm }))}
         />
       </Row>
 
-      <Row label="⏸ إيقاف التلاوة عند مغادرة التطبيق">
+      <Row label="إيقاف التلاوة عند مغادرة التطبيق">
         <Toggle
           on={settings.pauseOnBlur}
           onToggle={() => onSettings((p) => ({ ...p, pauseOnBlur: !p.pauseOnBlur }))}
@@ -474,7 +475,7 @@ function SettingsPanelInner({
               : "border-[var(--border)] text-[var(--muted)]"
           }`}
         >
-          {settings.showTranslation ? "🌐 مفعّلة" : "معطّلة"}
+          {settings.showTranslation ? <><MiniIcon name="globe" /> مفعّلة</> : "معطّلة"}
         </button>
       </Row>
 
@@ -484,7 +485,7 @@ function SettingsPanelInner({
             [
               { id: "continuous", label: "مُصْحَف متصل" },
               { id: "byline", label: "آية بسطر" },
-              { id: "mushaf", label: "📕 صفحات (604)" },
+              { id: "mushaf", label: "صفحات (604)" },
             ] as const
           ).map((m) => (
             <button
@@ -524,13 +525,13 @@ function SettingsPanelInner({
       </Row>
 
       {/* النسخ الاحتياطي — تصدير/استيراد كل بيانات المستخدم */}
-      <Row label="📤 تصدير بياناتي (نسخة احتياطية)">
+      <Row label="تصدير بياناتي (نسخة احتياطية)">
         <button className="btn !py-1.5 text-xs" onClick={exportBackup}>
           تنزيل JSON
         </button>
       </Row>
 
-      <Row label="📥 استيراد نسخة احتياطية">
+      <Row label="استيراد نسخة احتياطية">
         <div className="flex items-center gap-2">
           <button
             className="btn-ghost !py-1.5 text-xs"
@@ -560,7 +561,7 @@ function SettingsPanelInner({
           title="التطبيق يعمل من جهازك — لا يرسل أي بيانات لأي سيرفر"
           onClick={() => setPrivacyOpen(true)}
         >
-          🔒 الخصوصية
+          <MiniIcon name="lock" /> الخصوصية
         </button>
         <a
           className="btn-ghost !py-1.5 !px-3 text-[11px]"
@@ -569,7 +570,7 @@ function SettingsPanelInner({
           rel="noopener noreferrer"
           title="افتح مشكلة على GitHub وسنعالجها سريعاً"
         >
-          🐞 أبلغ عن خطأ
+          <MiniIcon name="alert" /> أبلغ عن خطأ
         </a>
       </div>
 
@@ -577,19 +578,19 @@ function SettingsPanelInner({
         <>
           <div className="modal-backdrop" onClick={() => setPrivacyOpen(false)} />
           <div className="modal-box right-1/2 translate-x-1/2 top-1/2 -translate-y-1/2 w-[min(92vw,460px)] p-6">
-            <h3 className="section-title !text-lg mb-3">🔒 الخصوصية — صفر تتبّع</h3>
+            <h3 className="section-title !text-lg mb-3"><MiniIcon name="lock" /> الخصوصية — صفر تتبّع</h3>
             <ul className="text-sm text-[var(--muted)] space-y-2 leading-7">
-              <li>✓ كل بياناتك (المفضلة، التقدم، الملاحظات) محفوظة على جهازك فقط</li>
-              <li>✓ لا حساب، لا تسجيل دخول، لا خوادم بيانات تخصنا</li>
-              <li>✓ لا أدوات تحليل ولا تتبّع ولا إعلانات</li>
-              <li>✓ التسميع الصوتي يُعالَج كلياً على جهازك — لا يُرفع صوتك لأي مكان</li>
-              <li>✓ الصور والتنزيلات تبقى داخل جهازك</li>
+              <li><MiniIcon name="check" /> كل بياناتك (المفضلة، التقدم، الملاحظات) محفوظة على جهازك فقط</li>
+              <li><MiniIcon name="check" /> لا حساب، لا تسجيل دخول، لا خوادم بيانات تخصنا</li>
+              <li><MiniIcon name="check" /> لا أدوات تحليل ولا تتبّع ولا إعلانات</li>
+              <li><MiniIcon name="check" /> التسميع الصوتي يُعالَج كلياً على جهازك — لا يُرفع صوتك لأي مكان</li>
+              <li><MiniIcon name="check" /> الصور والتنزيلات تبقى داخل جهازك</li>
               <li className="text-[var(--gold)]">
                 النصوص والتلاوات تُجلب مباشرة من مصادرها العامة عبر إنترنتك
               </li>
             </ul>
             <button className="btn w-full mt-5" onClick={() => setPrivacyOpen(false)}>
-              فهمت ✓
+              فهمت <MiniIcon name="check" />
             </button>
           </div>
         </>

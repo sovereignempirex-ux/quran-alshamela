@@ -1,11 +1,12 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useMemo, useState } from "react";
 import type { Ayah, SurahMeta } from "@/lib/types";
 import { toEasternNumbers } from "@/lib/utils";
 
 // ============================================================
-// لعبة تركيب الكلمات 🧩 — تخلط كلمات الآية وترتّبها بالضغط
+// لعبة تركيب الكلمات  — تخلط كلمات الآية وترتّبها بالضغط
 // اضغط كلمتين لتبديل مكانهما حتى يستقيم الترتيب
 // ============================================================
 
@@ -83,7 +84,7 @@ export default function WordOrderGame({ surah, ayahs, onClose, onToast }: WordGa
     const solved = next.every((t, k) => t.origIdx === k);
     if (solved) {
       setWon(true);
-      onToast("🧩 أحسنت! ركّبت الآية بشكل صحيح");
+      onToast("أحسنت! ركّبت الآية بشكل صحيح");
     }
   };
 
@@ -94,9 +95,9 @@ export default function WordOrderGame({ surah, ayahs, onClose, onToast }: WordGa
       <div className="modal-backdrop" onClick={onClose} />
       <div className="modal-box right-1/2 translate-x-1/2 top-1/2 -translate-y-1/2 w-[min(94vw,600px)] max-h-[86vh] overflow-y-auto p-6">
         <div className="flex items-center justify-between mb-2">
-          <h3 className="section-title !text-xl">🧩 لعبة تركيب الكلمات</h3>
+          <h3 className="section-title !text-xl"><MiniIcon name="grid" /> لعبة تركيب الكلمات</h3>
           <button className="btn-ghost !px-3 !py-1 text-xs" onClick={onClose}>
-            ✕
+            <MiniIcon name="close" label="إغلاق" />
           </button>
         </div>
         <p className="text-xs text-[var(--muted)] mb-4">
@@ -130,7 +131,7 @@ export default function WordOrderGame({ surah, ayahs, onClose, onToast }: WordGa
 
         {won && (
           <p className="text-center text-sm text-[var(--gold)] font-bold mb-4">
-            ✨ ركّبت الآية في {toEasternNumbers(tries)} محاولة — والله أعلم بحفظك
+            <MiniIcon name="spark" /> ركّبت الآية في {toEasternNumbers(tries)} محاولة — والله أعلم بحفظك
           </p>
         )}
 
@@ -141,12 +142,12 @@ export default function WordOrderGame({ surah, ayahs, onClose, onToast }: WordGa
               onClick={() => pick(ayahIdx)}
               title="خلط الكلمات من جديد"
             >
-              🔄 أعد الخلط
+              <MiniIcon name="repeat" /> أعد الخلط
             </button>
           )}
           {won && (
             <button className="btn !py-2 text-xs" onClick={() => pick(Math.floor(Math.random() * ayahs.length))}>
-              ⏭ آية أخرى
+              <MiniIcon name="next" /> آية أخرى
             </button>
           )}
           <button className="btn-ghost !py-2 text-xs" onClick={onClose}>

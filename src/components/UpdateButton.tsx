@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useState } from "react";
 import {
   isAppEnv,
@@ -42,12 +43,12 @@ export default function UpdateButton({ onToast }: { onToast: (m: string) => void
     const api = window.desktopAPI;
     if (!api?.onUpdateEvent) return;
     return api.onUpdateEvent((data) => {
-      if (data.stage === "downloading") onToast("⬇ جاري تنزيل التحديث...");
-      else if (data.stage === "extracting") onToast("📦 جاري تثبيت التحديث...");
-      else if (data.stage === "done") onToast("✅ اكتمل التحديث — إعادة التشغيل...");
+      if (data.stage === "downloading") onToast("جاري تنزيل التحديث...");
+      else if (data.stage === "extracting") onToast("جاري تثبيت التحديث...");
+      else if (data.stage === "done") onToast("اكتمل التحديث — إعادة التشغيل...");
       else if (data.stage === "error") {
         setBusy(false);
-        onToast("⚠ تعذر التحديث — جاري فتح صفحة الإصدارات");
+        onToast("تعذر التحديث — جاري فتح صفحة الإصدارات");
         window.open(RELEASES_URL, "_blank");
       }
     });
@@ -63,16 +64,16 @@ export default function UpdateButton({ onToast }: { onToast: (m: string) => void
       setBusy(false);
       setCheck(c);
       if (!c) {
-        onToast("⚠ تعذر فحص التحديث — تحقق من اتصالك بالإنترنت");
+        onToast("تعذر فحص التحديث — تحقق من اتصالك بالإنترنت");
         return;
       }
     }
     if (!c.available) {
-      onToast(`✓ أنت على أحدث إصدار (v${c.current})`);
+      onToast(`أنت على أحدث إصدار (v${c.current})`);
       return;
     }
     setBusy(true);
-    onToast(`⬆ جاري التحديث إلى v${c.latest}...`);
+    onToast(`جاري التحديث إلى v${c.latest}...`);
     const ok = await applyAppUpdate(c, onToast);
     if (!ok && !window.desktopAPI) setBusy(false);
     // في إلكترون: التطبيق يُعاد تشغيله تلقائياً بعد التثبيت
@@ -93,7 +94,7 @@ export default function UpdateButton({ onToast }: { onToast: (m: string) => void
           : "فحص وجود تحديث جديد"
       }
     >
-      {busy ? "⏳ جاري..." : hasUpdate ? `⬆ تحديث v${check?.latest}` : `⬆ v${check?.current || ""}`}
+      {busy ? <><MiniIcon name="clock" /> جاري...</> : hasUpdate ? `تحديث v${check?.latest}` : ` v${check?.current || ""}`}
     </button>
   );
 }

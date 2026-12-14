@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useState } from "react";
 import { surahData } from "@/lib/surahData";
 import { toEasternNumbers } from "@/lib/utils";
@@ -11,7 +12,7 @@ import {
 } from "@/lib/compareTexts";
 
 // ============================================================
-// مقارنة روايتين جنباً إلى جنب 💎
+// مقارنة روايتين جنباً إلى جنب 
 //  اختر نسختين + السورة + نطاق الآيات → نص متقابل مع إبراز
 //  الاختلافات كلمة-كلمة (LCS) — كل النصوص من الشبكة بكاش محلي
 // ============================================================
@@ -100,9 +101,9 @@ export default function CompareVersesModal({
       <div className="modal-backdrop" onClick={onClose} />
       <div className="modal-box right-1/2 translate-x-1/2 top-1/2 -translate-y-1/2 w-[min(96vw,980px)] max-h-[90vh] flex flex-col p-5 md:p-6">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="section-title !text-xl">⚖️ مقارنة روايتين جنباً إلى جنب</h3>
+          <h3 className="section-title !text-xl"><MiniIcon name="compare" /> مقارنة روايتين جنباً إلى جنب</h3>
           <button className="btn-ghost !px-3 !py-1 text-xs" onClick={onClose}>
-            ✕
+            <MiniIcon name="close" label="إغلاق" />
           </button>
         </div>
 
@@ -116,7 +117,7 @@ export default function CompareVersesModal({
           >
             {COMPARE_SOURCES.map((s) => (
               <option key={s.id} value={s.id}>
-                ▶ {s.name}
+                 {s.name}
               </option>
             ))}
           </select>
@@ -128,7 +129,7 @@ export default function CompareVersesModal({
           >
             {COMPARE_SOURCES.map((s) => (
               <option key={s.id} value={s.id}>
-                ◀ {s.name}
+                 {s.name}
               </option>
             ))}
           </select>
@@ -172,7 +173,7 @@ export default function CompareVersesModal({
 
         <div className="flex items-center justify-between gap-2 mb-3 flex-wrap">
           <p className="text-[11px] text-[var(--muted)]">
-            🔴 الأحمر = اختلاف بين النسختين · {toEasternNumbers(range.length)} آية معروضة
+            <MiniIcon name="alert" /> الأحمر = اختلاف بين النسختين · {toEasternNumbers(range.length)} آية معروضة
           </p>
           <div className="flex gap-2">
             <button
@@ -199,10 +200,10 @@ export default function CompareVersesModal({
               {/* رأس الأعمدة */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sticky top-0 z-10 py-1" style={{ background: "var(--bg)" }}>
                 <p className="text-center text-xs font-bold text-[var(--gold)]">
-                  ▶ {nameOf(srcA)}
+                  <MiniIcon name="play" label="تشغيل" /> {nameOf(srcA)}
                 </p>
                 <p className="text-center text-xs font-bold text-[var(--gold)]">
-                  ◀ {nameOf(srcB)}
+                  <MiniIcon name="prev" label="السابق" /> {nameOf(srcB)}
                 </p>
               </div>
 
@@ -224,7 +225,7 @@ export default function CompareVersesModal({
                         onClose();
                       }}
                     >
-                      آية {toEasternNumbers(n)} ↗ فتحها في المصحف
+                      آية {toEasternNumbers(n)} <MiniIcon name="external" /> فتحها في المصحف
                     </button>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div dir="rtl" className="md:border-l md:border-[var(--border)] md:pl-3">

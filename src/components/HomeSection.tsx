@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useState } from "react";
 import type { LastRead, SectionId } from "@/lib/types";
 import { fetchVerseOfDay } from "@/lib/api";
@@ -36,12 +37,12 @@ interface HomeSectionProps {
 
 // مفاتيح الأقسام القابلة للإخفاء
 const HIDEABLE = [
-  { id: "stats", label: "📊 الإحصاءات والورد اليومي" },
-  { id: "khatma", label: "🌟 متتبّع الختمة" },
-  { id: "plan", label: "📅 خطة الختمة" },
-  { id: "prayers", label: "🕌 مواقيت الصلاة" },
-  { id: "verse", label: "🌟 آية اليوم" },
-  { id: "quick", label: "⚡ فتح سريع" },
+  { id: "stats", label: "الإحصاءات والورد اليومي" },
+  { id: "khatma", label: "متتبّع الختمة" },
+  { id: "plan", label: "خطة الختمة" },
+  { id: "prayers", label: "مواقيت الصلاة" },
+  { id: "verse", label: "آية اليوم" },
+  { id: "quick", label: "فتح سريع" },
 ] as const;
 
 export default function HomeSection({
@@ -148,7 +149,7 @@ export default function HomeSection({
       {/* زر تخصيص الصفحة الرئيسية */}
       <div className="flex justify-end">
         <button aria-expanded={customize} className="btn-ghost !py-3 !px-4 text-sm" onClick={() => setCustomize((v) => !v)}>
-          {customize ? "✕ إنهاء التخصيص" : "⚙ تخصيص الصفحة"}
+          {customize ? <><MiniIcon name="close" /> إنهاء التخصيص</> : <><MiniIcon name="settings" /> تخصيص الصفحة</>}
         </button>
       </div>
       {customize && (
@@ -203,7 +204,7 @@ export default function HomeSection({
       {isVisible("verse") && (
         <div className="card !p-6 md:!p-8 relative overflow-hidden">
         <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-          <h3 className="section-title !text-xl">🌟 آية اليوم</h3>
+          <h3 className="section-title !text-xl"><MiniIcon name="spark" /> آية اليوم</h3>
           {odayVerse && (
             <span className="text-xs text-[var(--muted)]">
               سورة {odayVerse.surahName} ({odayVerse.type}) — آية {odayVerse.ayahNumber}
@@ -231,7 +232,7 @@ export default function HomeSection({
                 className="btn-ghost text-sm"
                 onClick={() => setShowTafsir((v) => !v)}
               >
-                {showTafsir ? "إخفاء التفسير" : "🧠 عرض التفسير"}
+                {showTafsir ? "إخفاء التفسير" : <><MiniIcon name="book" /> عرض التفسير</>}
               </button>
               <button
                 className="btn text-sm"

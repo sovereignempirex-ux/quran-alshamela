@@ -1,11 +1,12 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useRef, useState } from "react";
 
 // ============================================================
 // المساعد الذكي القرآني — مجاني 100%:
-//  1) ☁️ سحابي مجاني بلا مفتاح: text.pollinations.ai (نموذج مفتوح)
-//  2) 💻 محلي على جهازك: WebLLM (Qwen2.5-0.5B مفتوح المصدر عبر
+//  1)  سحابي مجاني بلا مفتاح: text.pollinations.ai (نموذج مفتوح)
+//  2)  محلي على جهازك: WebLLM (Qwen2.5-0.5B مفتوح المصدر عبر
 //     WebGPU) — إن كان جهازك يدعم WebGPU، يعمل بدون إنترنت بعد أول تنزيل
 // ============================================================
 
@@ -180,14 +181,14 @@ export default function AiAssistantModal({ onClose }: AiAssistantModalProps) {
       <div className="modal-backdrop" onClick={busy ? undefined : onClose} />
       <div className="modal-box right-1/2 translate-x-1/2 top-1/2 -translate-y-1/2 w-[min(94vw,600px)] h-[min(86vh,680px)] flex flex-col p-5 md:p-6">
         <div className="flex items-center justify-between mb-2">
-          <h3 className="section-title !text-xl">🤖 المساعد الذكي القرآني</h3>
+          <h3 className="section-title !text-xl"><MiniIcon name="spark" /> المساعد الذكي القرآني</h3>
           <button
             className="btn-ghost !px-3 !py-1 text-xs"
             onClick={() => {
               if (!busy) onClose();
             }}
           >
-            ✕
+            <MiniIcon name="close" label="إغلاق" />
           </button>
         </div>
 
@@ -198,7 +199,7 @@ export default function AiAssistantModal({ onClose }: AiAssistantModalProps) {
             className={`!py-1.5 !px-3 text-xs ${provider === "cloud" ? "btn" : "btn-ghost"}`}
             title="مجاني بلا مفتاح — يحتاج إنترنت"
           >
-            ☁️ سحابي مجاني
+            <MiniIcon name="cloud" /> سحابي مجاني
           </button>
           <button
             onClick={() => {
@@ -209,7 +210,7 @@ export default function AiAssistantModal({ onClose }: AiAssistantModalProps) {
             title="نموذج مفتوح المصدر يعمل على جهازك عبر WebGPU — بدون إنترنت بعد أول تنزيل"
             disabled={!webgpuSupported()}
           >
-            💻 محلي (على جهازك){!webgpuSupported() ? " — غير مدعوم" : ""}
+            <MiniIcon name="device" /> محلي (على جهازك){!webgpuSupported() ? " — غير مدعوم" : ""}
           </button>
         </div>
 
@@ -230,7 +231,7 @@ export default function AiAssistantModal({ onClose }: AiAssistantModalProps) {
         <div ref={listRef} className="flex-1 overflow-y-auto space-y-3 mb-3 pr-1">
           {messages.length === 0 && (
             <div className="text-center py-6">
-              <p className="text-4xl mb-3">🤖</p>
+              <p className="text-4xl mb-3"><MiniIcon name="spark" /></p>
               <p className="text-sm text-[var(--muted)] mb-4">
                 اسأل عن تفسير آية، أو سبب نزولها، أو دعاء، أو معنى كلمة...
               </p>
@@ -301,7 +302,7 @@ export default function AiAssistantModal({ onClose }: AiAssistantModalProps) {
           </button>
         </div>
         <p className="text-[10px] text-[var(--muted)] mt-2 text-center opacity-70">
-          🤖 الذكاء الاصطناعي قد يخطئ — راجع الفتاوى والمعلومات الشرعية مع أهل العلم
+          <MiniIcon name="spark" /> الذكاء الاصطناعي قد يخطئ — راجع الفتاوى والمعلومات الشرعية مع أهل العلم
         </p>
       </div>
     </>

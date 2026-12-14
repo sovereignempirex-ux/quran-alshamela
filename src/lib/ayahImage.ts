@@ -161,7 +161,7 @@ export function makeAyahImage(
   // التذييل
   ctx.fillStyle = "rgba(244, 246, 251, 0.55)";
   ctx.font = `24px ${quranFontFamily()}`;
-  ctx.fillText("مصحف الشاملة الإلكتروني 📖", W / 2, H - 110);
+  ctx.fillText("مصحف الشاملة الإلكتروني ", W / 2, H - 110);
 
   return new Promise((resolve) => canvas.toBlob((b) => resolve(b), "image/png", 0.95));
 }

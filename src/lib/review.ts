@@ -139,7 +139,7 @@ export function surahGrade(surahNumber: number, ayahCount: number): SurahGrade {
 
 export const MEDAL_LABEL: Record<SurahGrade["medal"], string> = {
   none: "",
-  bronze: "🥉 برونزي",
-  silver: "🥈 فضي",
-  gold: "🥇 ذهبي",
+  bronze: "برونزي",
+  silver: "فضي",
+  gold: "ذهبي",
 };

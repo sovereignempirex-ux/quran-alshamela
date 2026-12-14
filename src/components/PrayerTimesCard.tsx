@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useMemo, useState } from "react";
 import { fetchPrayerTimes } from "@/lib/api";
 import { toEasternNumbers } from "@/lib/utils";
@@ -63,17 +64,17 @@ export default function PrayerTimesCard() {
   const toggleNotify = async () => {
     if (!notifyOn) {
       if (typeof Notification === "undefined") {
-        setNotifyNote("⚠ التنبيهات غير مدعومة على جهازك");
+        setNotifyNote("التنبيهات غير مدعومة على جهازك");
         return;
       }
       if (Notification.permission !== "granted") {
         const perm = await Notification.requestPermission();
         if (perm !== "granted") {
-          setNotifyNote("⚠ رفضت صلاحية التنبيهات");
+          setNotifyNote("رفضت صلاحية التنبيهات");
           return;
         }
       }
-      setNotifyNote("✓ سنُعلِمك بصمت عند دخول كل وقت صلاة");
+      setNotifyNote("سنُعلِمك بصمت عند دخول كل وقت صلاة");
     } else {
       setNotifyNote("");
     }
@@ -93,7 +94,7 @@ export default function PrayerTimesCard() {
       const msSince = now.getTime() - at.getTime();
       if (msSince >= 0 && msSince < 60000) {
         try {
-          const n = new Notification(`🕌 حان الآن وقت صلاة ${PRAYER_AR[k]}`, {
+          const n = new Notification(`حان الآن وقت صلاة ${PRAYER_AR[k]}`, {
             body: "حافظ على صلاتك — الله أكبر",
             silent: true,
             tag: `prayer-${k}`,
@@ -164,17 +165,17 @@ export default function PrayerTimesCard() {
   return (
     <div className="card !p-6">
       <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-        <h3 className="section-title !text-xl">🕌 مواقيت الصلاة</h3>
+        <h3 className="section-title !text-xl"><MiniIcon name="prayer" /> مواقيت الصلاة</h3>
         <div className="flex items-center gap-2">
           {geo ? (
-            <span className="text-[11px] text-[var(--muted)]">📍 حسب موقعك</span>
+            <span className="text-[11px] text-[var(--muted)]"><MiniIcon name="pin" /> حسب موقعك</span>
           ) : (
             <button className="btn-ghost !py-1 !px-3 text-[11px]" onClick={useMyLocation}>
-              📍 استخدم موقعي
+              <MiniIcon name="pin" /> استخدم موقعي
             </button>
           )}
           <span className="text-[11px] text-[var(--muted)]">
-            🕐 طريقة أم القرى
+            <MiniIcon name="clock" /> طريقة أم القرى
           </span>
           <button
             onClick={toggleNotify}
@@ -185,7 +186,7 @@ export default function PrayerTimesCard() {
             }`}
             title="تنبيه صامت عند دخول وقت كل صلاة"
           >
-            {notifyOn ? "🔔 التنبيه: مفعّل" : "🔔 تنبيه صامت"}
+            {notifyOn ? <><MiniIcon name="info" /> التنبيه: مفعّل</> : <><MiniIcon name="bell" /> تنبيه صامت</>}
           </button>
         </div>
       </div>
@@ -205,7 +206,7 @@ export default function PrayerTimesCard() {
             <p className="text-center mb-4">
               باقي حتى صلاة{" "}
               <span className="text-[var(--gold)] font-bold">{next.label}</span>{" "}
-              ⏳ {toEasternNumbers(remaining.hours)} ساعة و{" "}
+              <MiniIcon name="info" /> {toEasternNumbers(remaining.hours)} ساعة و{" "}
               {toEasternNumbers(remaining.mins)} دقيقة
             </p>
           )}
@@ -237,7 +238,7 @@ export default function PrayerTimesCard() {
           <div className="mt-4 pt-4 border-t border-[var(--border)] flex items-center justify-center gap-4 flex-wrap">
             {qibla === null ? (
               <p className="text-[11px] text-[var(--muted)]">
-                🧭 فعّل «استخدم موقعي» بالأعلى لعرض اتجاه القبلة
+                <MiniIcon name="pin" /> فعّل «استخدم موقعي» بالأعلى لعرض اتجاه القبلة
               </p>
             ) : (
               <>
@@ -294,7 +295,7 @@ export default function PrayerTimesCard() {
                   </div>
                 </div>
                 <div className="text-center sm:text-start">
-                  <p className="text-sm font-bold text-[var(--gold)]">🧭 اتجاه القبلة</p>
+                  <p className="text-sm font-bold text-[var(--gold)]"><MiniIcon name="target" /> اتجاه القبلة</p>
                   <p className="text-[11px] text-[var(--muted)] mt-1">
                     إلى الكعبة المشرفة — {toEasternNumbers(qibla)}° من الشمال
                   </p>

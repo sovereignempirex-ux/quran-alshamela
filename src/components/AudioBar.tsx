@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useRef, useState } from "react";
 import type { AppSettings } from "@/lib/types";
 import { reciters, getReciter } from "@/lib/reciters";
@@ -84,7 +85,7 @@ export default function AudioBar({
           // انتهى المؤقت: أوقف التلاوة
           const audio = audioRef.current;
           if (audio) audio.pause();
-          onToast("⏱ انتهى مؤقت النوم — أُوقفت التلاوة. تصبح على خير 🌙");
+          onToast("انتهى مؤقت النوم — أُوقفت التلاوة. تصبح على خير ");
           setSleepOverlay(false);
           setSleepIdx(0);
           return 0;
@@ -102,19 +103,19 @@ export default function AudioBar({
     const mins = SLEEP_OPTIONS[next];
     if (mins === 0) {
       setSleepLeft(0);
-      onToast("⏱ أُلغي مؤقت النوم");
+      onToast("أُلغي مؤقت النوم");
     } else {
       setSleepLeft(mins * 60);
-      onToast(`⏱ سيقف الصوت بعد ${mins} دقيقة`);
+      onToast(`سيقف الصوت بعد ${mins} دقيقة`);
     }
   };
 
   const sleepLabel = () => {
     const m = SLEEP_OPTIONS[sleepIdx];
-    if (m === 0) return "⏱ نوم";
+    if (m === 0) return "نوم";
     const mm = Math.floor(sleepLeft / 60);
     const ss = sleepLeft % 60;
-    return `🌙 ${mm}:${String(ss).padStart(2, "0")}`;
+    return ` ${mm}:${String(ss).padStart(2, "0")}`;
   };
 
   // جلب توقيتات الآيات الحقيقية (مستمدة من تسجيل مرجعي ومحجّمة على مدة الملف)
@@ -173,7 +174,7 @@ export default function AudioBar({
         const audio = audioRef.current;
         if (audio && !audio.paused) {
           audio.pause();
-          onToast("⏸ أُوقفت التلاوة لأنك غادرت التطبيق");
+          onToast("أُوقفت التلاوة لأنك غادرت التطبيق");
         }
       }
     };
@@ -269,12 +270,12 @@ export default function AudioBar({
         audio.currentTime = 0;
         audio.play().catch(() => undefined);
         onPlaying(true);
-        onToast("🔁 أُعيدت التلاوة من البداية");
+        onToast("أُعيدت التلاوة من البداية");
         return;
       }
       if (!autoNext) return;
       const next = surahNumber === 114 ? 1 : surahNumber + 1;
-      onToast(`الانتقال إلى سورة ${surahData.find((s) => s.number === next)?.name} ▶`);
+      onToast(`الانتقال إلى سورة ${surahData.find((s) => s.number === next)?.name} `);
       onOpenSurah(next, true);
     };
     audio.addEventListener("ended", onEnded);
@@ -345,14 +346,14 @@ export default function AudioBar({
 
             {/* سرعة التلاوة */}
             <button className="btn-ghost !py-1.5 !px-3 text-xs" onClick={cycleSpeed}>
-              ⏩ {speed}x
+              <MiniIcon name="next" label="التالي" /> {speed}x
             </button>
 
             <button
               className="btn-ghost !py-1.5 !px-3 text-xs"
               onClick={() => onSettings((p) => ({ ...p, autoNext: !p.autoNext }))}
             >
-              {autoNext ? "🔁 تتابع السور: مفعّل" : "↪ تتابع السور: معطل"}
+              {autoNext ? <><MiniIcon name="repeat" /> تتابع السور: مفعّل</> : <><MiniIcon name="repeat" /> تتابع السور: معطل</>}
             </button>
 
             <button
@@ -360,7 +361,7 @@ export default function AudioBar({
               onClick={() => onSettings((p) => ({ ...p, repeatAyah: !p.repeatAyah }))}
               title="إعادة نفس السورة عند نهايتها"
             >
-              {repeatAyah ? "🔂 التكرار: مفعّل" : "🔂 التكرار: معطل"}
+              {repeatAyah ? <><MiniIcon name="repeat" /> التكرار: مفعّل</> : <><MiniIcon name="repeat" /> التكرار: معطل</>}
             </button>
 
             {/* التلاوة المتسلسلة: إعادة الآية N مرات ثم التالية */}
@@ -374,13 +375,13 @@ export default function AudioBar({
                 curAyahRef.current = -1;
                 onToast(
                   next === 0
-                    ? "🔁 التلاوة المتسلسلة: معطلة"
-                    : `🔁 حفظ متسلسل: تُعاد كل آية ${next} مرات ثم التالية`
+                    ? "التلاوة المتسلسلة: معطلة"
+                    : `حفظ متسلسل: تُعاد كل آية ${next} مرات ثم التالية`
                 );
               }}
               title="للحفظ: تُعاد كل آية مرتين أو ثلاثاً قبل الانتقال للآية التالية"
             >
-              {serialRepeat > 0 ? `🔁 آية×${serialRepeat}: يعمل` : "🔁 حفظ متسلسل"}
+              {serialRepeat > 0 ? `آية×${serialRepeat}: يعمل` : <><MiniIcon name="repeat" /> حفظ متسلسل</>}
             </button>
 
             {/* مؤقت النوم + شاشة النوم */}
@@ -397,7 +398,7 @@ export default function AudioBar({
                 onClick={() => setSleepOverlay(true)}
                 title="شاشة النوم: شاشة سوداء توفر البطارية أثناء الاستماع قبل النوم"
               >
-                🌙 وضع النوم
+                <MiniIcon name="moon" /> وضع النوم
               </button>
             )}
 
@@ -409,29 +410,29 @@ export default function AudioBar({
               target="_blank"
               rel="noreferrer"
             >
-              ⬇ تنزيل
+              <MiniIcon name="download" /> تنزيل
             </a>
           </div>
         )}
 
         <div className="flex items-center gap-3">
           <button className="play-btn !w-10 !h-10 !text-base shrink-0" onClick={togglePlay}>
-            {playing ? "⏸" : "▶"}
+            {playing ? <><MiniIcon name="pause" label="إيقاف مؤقت" /></> : <><MiniIcon name="play" label="تشغيل" /></>}
           </button>
 
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between mb-1.5 gap-2">
               <span className="text-xs font-bold text-[var(--gold)] truncate">
-                🎧 سورة {surahName}
+                <MiniIcon name="audio" /> سورة {surahName}
                 {isOffline && (
                   <span
                     className="meta-tag mr-2 !py-0 !px-2 !text-[10px]"
                     title="تعمل من التلاوة المحفوظة على جهازك — بدون إنترنت"
                   >
-                    📴 بدون نت
+                    <MiniIcon name="offline" /> بدون نت
                   </span>
                 )}
-                {error && <span className="text-[var(--danger)] mr-2">⚠ تعذر تحميل الصوت</span>}
+                {error && <span className="text-[var(--danger)] mr-2"><MiniIcon name="alert" /> تعذر تحميل الصوت</span>}
               </span>
               <span className="text-[11px] text-[var(--muted)] shrink-0" dir="ltr">
                 {formatTime(currentTime)} / {formatTime(duration)}
@@ -465,7 +466,7 @@ export default function AudioBar({
           title="اضغط للخروج من وضع النوم"
         >
           <div className="text-center select-none" onClick={(e) => e.stopPropagation()}>
-            <p className="text-[var(--muted)] text-sm mb-2 opacity-50">🎧 تلاوة تعمل الآن</p>
+            <p className="text-[var(--muted)] text-sm mb-2 opacity-50"><MiniIcon name="audio" /> تلاوة تعمل الآن</p>
             <p className="font-headings text-xl text-[#5a5f6b] mb-8">سورة {surahName}</p>
             <button
               className="rounded-full mx-auto mb-8 cursor-pointer"
@@ -484,15 +485,15 @@ export default function AudioBar({
                 else audio.play().catch(() => undefined);
               }}
             >
-              {playing ? "⏸" : "▶"}
+              {playing ? <><MiniIcon name="pause" label="إيقاف مؤقت" /></> : <><MiniIcon name="play" label="تشغيل" /></>}
             </button>
             {sleepLeft > 0 && (
               <p className="text-[#5a5f6b] text-sm" dir="ltr">
-                ⏱ {Math.floor(sleepLeft / 60)}:{String(sleepLeft % 60).padStart(2, "0")}
+                <MiniIcon name="clock" label="تلقائي" /> {Math.floor(sleepLeft / 60)}:{String(sleepLeft % 60).padStart(2, "0")}
               </p>
             )}
             <p className="text-[#3a3f4b] text-[11px] mt-10 opacity-60">
-              🌙 وضع النوم — شاشة داكنة توفر البطارية · اضغط في أي مكان للخروج
+              <MiniIcon name="moon" /> وضع النوم — شاشة داكنة توفر البطارية · اضغط في أي مكان للخروج
             </p>
           </div>
         </div>

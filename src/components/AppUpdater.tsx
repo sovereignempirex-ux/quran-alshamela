@@ -41,7 +41,7 @@ export default function AppUpdater({ onToast }: { onToast: (m: string) => void }
       if (!alive || !v) return;
       if (v !== bootVersionRef.current) {
         reloadingRef.current = true;
-        onToast("⬇️ وصل تحديث جديد — جاري تحديث التطبيق تلقائياً...");
+        onToast("وصل تحديث جديد — جاري تحديث التطبيق تلقائياً...");
         setTimeout(() => window.location.reload(), 1800);
       }
     }, 300000);

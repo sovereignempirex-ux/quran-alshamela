@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useRef, useState } from "react";
 import type { SearchResult } from "@/lib/types";
 import { searchQuranApi } from "@/lib/api";
@@ -108,7 +109,7 @@ export default function SearchSection({ onOpenSurah }: SearchSectionProps) {
 
   return (
     <div className="fade-in">
-      <h2 className="section-title text-center mb-6">🔍 البحث في القرآن الكريم</h2>
+      <h2 className="section-title text-center mb-6"><MiniIcon name="search" /> البحث في القرآن الكريم</h2>
 
       <div className="max-w-2xl mx-auto">
         <input
@@ -153,7 +154,7 @@ export default function SearchSection({ onOpenSurah }: SearchSectionProps) {
             style={{ background: "var(--panel)" }}
           >
             <p className="text-xs text-[var(--gold)] mb-2">
-              🔎 بحث بالمعنى — مجموعة «{semantic.label}»: بحثنا أيضاً عن{" "}
+              <MiniIcon name="search" /> بحث بالمعنى — مجموعة «{semantic.label}»: بحثنا أيضاً عن{" "}
               {semantic.terms.map((t) => `«${t}»`).join("، ")}
             </p>
             <p className="text-[11px] text-[var(--muted)]">
@@ -174,7 +175,7 @@ export default function SearchSection({ onOpenSurah }: SearchSectionProps) {
                   سورة {r.surahName}
                   {semanticKeys.has(r.verse_key) && (
                     <span className="text-[10px] font-normal mr-2 px-2 py-0.5 rounded-full border border-[var(--gold)] text-[var(--gold)]">
-                      🔎 بالمعنى
+                      <MiniIcon name="search" /> بالمعنى
                     </span>
                   )}
                 </span>

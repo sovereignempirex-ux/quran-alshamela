@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useState } from "react";
 import { toEasternNumbers } from "@/lib/utils";
 
@@ -9,14 +10,14 @@ interface SplashProps {
 
 // تلميحات دوّارة تظهر في شاشة البداية
 const TIPS = [
-  "💡 اضغط مطولاً على أي آية لفتح قائمتها",
-  "🎤 جرّب التسميع الصوتي — يقيّم تسميعك كلمة كلمة",
-  "🤖 اسأل المساعد الذكي عن تفسير أي آية",
-  "⏱ فعّل مؤقت النوم لتتلاوت لك آياتك قبل النوم",
-  "💾 «حفظ بدون نت» يجعل السورة تعمل بلا إنترنت",
-  "🎨 غير الثيم من الإعدادات — 5 ثيمات جاهزة",
-  "📿 أذكارك اليومية بعدّاد في تبويب الأذكار",
-  "⌨️ اختصار J/K للتنقل بين السور من الكيبورد",
+  "اضغط مطولاً على أي آية لفتح قائمتها",
+  "جرّب التسميع الصوتي — يقيّم تسميعك كلمة كلمة",
+  "اسأل المساعد الذكي عن تفسير أي آية",
+  "فعّل مؤقت النوم لتتلاوت لك آياتك قبل النوم",
+  " «حفظ بدون نت» يجعل السورة تعمل بلا إنترنت",
+  "غير الثيم من الإعدادات — 5 ثيمات جاهزة",
+  "أذكارك اليومية بعدّاد في تبويب الأذكار",
+  "اختصار J/K للتنقل بين السور من الكيبورد",
 ];
 
 export default function Splash({ onEnter }: SplashProps) {
@@ -70,14 +71,14 @@ export default function Splash({ onEnter }: SplashProps) {
 
         <div className="mt-8 flex items-center justify-center gap-3 sm:gap-6 text-xs text-[var(--muted)] opacity-70">
           <span>{toEasternNumbers(114)} سورة</span>
-          <span className="text-[var(--gold)]">✦</span>
+          <span className="text-[var(--gold)]"><MiniIcon name="spark" /></span>
           <span>{toEasternNumbers(6236)} آية</span>
-          <span className="text-[var(--gold)]">✦</span>
+          <span className="text-[var(--gold)]"><MiniIcon name="spark" /></span>
           <span>{toEasternNumbers(30)} جزءاً</span>
         </div>
 
         <p className="text-[10px] text-[var(--muted)] opacity-40 mt-6" dir="ltr">
-          v2.9.1
+          v2.9.2
         </p>
       </div>
     </div>

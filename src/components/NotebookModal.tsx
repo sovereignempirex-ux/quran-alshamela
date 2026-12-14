@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useMemo, useState } from "react";
 import { surahData } from "@/lib/surahData";
 import { useLocalStorage } from "@/hooks/useLocalStorage";
@@ -7,7 +8,7 @@ import { dueReviews, topWrongWords, surahGrade, MEDAL_LABEL, type SurahGrade } f
 import { toEasternNumbers } from "@/lib/utils";
 
 // ============================================================
-// دفتري 📓 — الدراسات الشخصية كلها في مكان واحد:
+// دفتري  — الدراسات الشخصية كلها في مكان واحد:
 //  ملاحظاتي (مثبتة على الآيات) · سجل ما قرأته من التفاسير
 //  · كلماتي الخاطئة (من التسميع) · مراجعة اليوم (المتباعدة)
 //  · درجات الحفظ لكل سورة (برونزي→ذهبي)
@@ -72,15 +73,15 @@ export default function NotebookModal({ onClose, onOpenSurah, onToast }: Noteboo
     notesLS.setValue([{ ...draftTarget, text, t: Date.now() }, ...notes]);
     setDraft("");
     setDraftTarget(null);
-    onToast("📓 أُضيفت الملاحظة إلى دفترك");
+    onToast("أُضيفت الملاحظة إلى دفترك");
   };
 
   const TABS: { id: Tab; label: string }[] = [
-    { id: "notes", label: "📝 ملاحظاتي" },
-    { id: "tafsir", label: "📜 سجل التفاسير" },
-    { id: "words", label: "🗣 كلماتي الخاطئة" },
-    { id: "review", label: "🔄 مراجعة اليوم" },
-    { id: "grades", label: "🏅 درجات الحفظ" },
+    { id: "notes", label: "ملاحظاتي" },
+    { id: "tafsir", label: "سجل التفاسير" },
+    { id: "words", label: "كلماتي الخاطئة" },
+    { id: "review", label: "مراجعة اليوم" },
+    { id: "grades", label: "درجات الحفظ" },
   ];
 
   const nameOf = (n: number) => surahData.find((s) => s.number === n)?.name || "";
@@ -90,9 +91,9 @@ export default function NotebookModal({ onClose, onOpenSurah, onToast }: Noteboo
       <div className="modal-backdrop" onClick={onClose} />
       <div className="modal-box right-1/2 translate-x-1/2 top-1/2 -translate-y-1/2 w-[min(94vw,620px)] max-h-[86vh] flex flex-col p-5 md:p-6">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="section-title !text-xl">📓 دفتري</h3>
+          <h3 className="section-title !text-xl"><MiniIcon name="book" /> دفتري</h3>
           <button className="btn-ghost !px-3 !py-1 text-xs" onClick={onClose}>
-            ✕
+            <MiniIcon name="close" label="إغلاق" />
           </button>
         </div>
 
@@ -114,7 +115,7 @@ export default function NotebookModal({ onClose, onOpenSurah, onToast }: Noteboo
             <div>
               <div className="mb-4">
                 <p className="text-xs text-[var(--muted)] mb-2">
-                  📌 الملاحظات تُضاف من نافذة التفسير لكل آية، وتظهر هنا مجمّعة
+                  <MiniIcon name="bookmark" /> الملاحظات تُضاف من نافذة التفسير لكل آية، وتظهر هنا مجمّعة
                 </p>
                 {draftTarget && (
                   <div className="mb-2 p-3 rounded-xl" style={{ background: "var(--panel)" }}>
@@ -161,7 +162,7 @@ export default function NotebookModal({ onClose, onOpenSurah, onToast }: Noteboo
                           onClose();
                         }}
                       >
-                        سورة {nameOf(nt.surah)} — آية {toEasternNumbers(nt.ayah)} ↗
+                        سورة {nameOf(nt.surah)} — آية {toEasternNumbers(nt.ayah)} <MiniIcon name="external" />
                       </button>
                       <p className="text-sm leading-7 whitespace-pre-wrap">{nt.text}</p>
                       <button
@@ -212,11 +213,11 @@ export default function NotebookModal({ onClose, onOpenSurah, onToast }: Noteboo
           {tab === "words" && (
             <div>
               <p className="text-xs text-[var(--muted)] mb-3">
-                🗣 كلمات تخطئ فيها كثيراً في تسميعك — راجعها وثبّتها:
+                <MiniIcon name="mic" /> كلمات تخطئ فيها كثيراً في تسميعك — راجعها وثبّتها:
               </p>
               {wrong.length === 0 ? (
                 <p className="text-center text-sm text-[var(--muted)] py-8">
-                  لا أخطاء مسجلة — جرّب 🎤 التسميع الصوتي وسيبدأ تتبع أخطائك تلقائياً
+                  لا أخطاء مسجلة — جرّب <MiniIcon name="mic" /> التسميع الصوتي وسيبدأ تتبع أخطائك تلقائياً
                 </p>
               ) : (
                 <div className="flex flex-wrap gap-2">
@@ -245,11 +246,11 @@ export default function NotebookModal({ onClose, onOpenSurah, onToast }: Noteboo
           {tab === "review" && (
             <div>
               <p className="text-xs text-[var(--muted)] mb-3">
-                🔄 آيات تحتاج مراجعة اليوم — المراجعة المتباعدة تعيدها لك قبل أن تُنسى
+                <MiniIcon name="repeat" /> آيات تحتاج مراجعة اليوم — المراجعة المتباعدة تعيدها لك قبل أن تُنسى
               </p>
               {due.length === 0 ? (
                 <p className="text-center text-sm text-[var(--muted)] py-8">
-                  لا مراجعات مستحقة الآن 🎉 — اختبر نفسك من 🎯 اختبار الحفظ أو 🎤 التسميع
+                  لا مراجعات مستحقة الآن <MiniIcon name="check" /> — اختبر نفسك من <MiniIcon name="target" /> اختبار الحفظ أو <MiniIcon name="mic" /> التسميع
                 </p>
               ) : (
                 <div className="space-y-1.5">
@@ -299,10 +300,10 @@ function GradesList() {
   if (!grades.length) {
     return (
       <p className="text-center text-sm text-[var(--muted)] py-8">
-        لم تقيّم أي آية بعد — من 🎯 اختبار الحفظ أو 🎤 التسميع تنال درجاتك
+        لم تقيّم أي آية بعد — من <MiniIcon name="target" /> اختبار الحفظ أو <MiniIcon name="mic" /> التسميع تنال درجاتك
         <br />
         <span className="text-[11px] mt-2 block opacity-70">
-          80٪ من آيات السورة بنتيجة 90٪+ = 🥇 ذهبي
+          80٪ من آيات السورة بنتيجة 90٪+ = <MiniIcon name="info" /> ذهبي
         </span>
       </p>
     );

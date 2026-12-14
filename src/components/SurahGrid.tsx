@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import LibrarySources from './LibrarySources';
 import { useState } from "react";
 import type { FavoriteSurah, SurahMeta } from "@/lib/types";
@@ -92,7 +93,7 @@ export default function SurahGrid({ favorites, completed, onOpen, onToggleFavori
                   <span className="block font-headings font-bold text-2xl">{s.name}</span>
                   <span dir="ltr" className="block text-xs text-[var(--muted)] my-1 break-words">{s.englishName} · {s.englishNameTranslation}</span>
                   <span className="text-sm">{s.type} · {toEasternNumbers(s.verses)} آية
-                    {done.has(s.number) && <span className="ms-2 font-bold">✓ تمت</span>}
+                    {done.has(s.number) && <span className="ms-2 font-bold"><MiniIcon name="check" /> تمت</span>}
                   </span>
                 </span>
               </button>

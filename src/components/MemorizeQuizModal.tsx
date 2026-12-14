@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useMemo, useState } from "react";
 import type { Ayah, SurahMeta } from "@/lib/types";
 import { toEasternNumbers } from "@/lib/utils";
@@ -39,7 +40,7 @@ export default function MemorizeQuizModal({ surah, ayahs, onClose }: MemorizeQui
   const ayah = ayahs[Math.min(state.index, ayahs.length - 1)];
   const ayahNumber = ayah ? Number(ayah.verse_key.split(":")[1]) : 0;
 
-  // كلمات الآية (نزع علامة رقم الآية "۝" ورموزها)
+  // كلمات الآية (نزع علامة رقم الآية "۝"ورموزها)
   const words = useMemo(
     () =>
       ayah
@@ -88,9 +89,9 @@ export default function MemorizeQuizModal({ surah, ayahs, onClose }: MemorizeQui
 
   const rating =
     state.revealed === 0
-      ? { text: "ممتاز! حفظت الآية كاملة أول مرة 🌟", color: "var(--gold)" }
+      ? { text: "ممتاز! حفظت الآية كاملة أول مرة ", color: "var(--gold)" }
       : state.revealed <= totalHidden * 0.25
-      ? { text: `رائع — كشفت ${toEasternNumbers(state.revealed)} كلمة فقط 👏`, color: "var(--gold)" }
+      ? { text: `رائع — كشفت ${toEasternNumbers(state.revealed)} كلمة فقط `, color: "var(--gold)" }
       : state.revealed <= totalHidden * 0.6
       ? { text: `جيد — كشفت ${toEasternNumbers(state.revealed)} كلمة. راجع الآية`, color: "var(--text)" }
       : { text: `كشفت ${toEasternNumbers(state.revealed)} كلمة — تحتاج لمراجعة هذه الآية`, color: "var(--danger)" };
@@ -100,9 +101,9 @@ export default function MemorizeQuizModal({ surah, ayahs, onClose }: MemorizeQui
       <div className="modal-backdrop" onClick={onClose} />
       <div className="modal-box right-1/2 translate-x-1/2 top-1/2 -translate-y-1/2 w-[min(94vw,560px)] p-6 md:p-8">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="section-title !text-xl">🎯 اختبار الحفظ</h3>
+          <h3 className="section-title !text-xl"><MiniIcon name="target" /> اختبار الحفظ</h3>
           <button className="btn-ghost !px-3 !py-1 text-xs" onClick={onClose}>
-            ✕
+            <MiniIcon name="close" label="إغلاق" />
           </button>
         </div>
 
@@ -129,7 +130,7 @@ export default function MemorizeQuizModal({ surah, ayahs, onClose }: MemorizeQui
           </p>
         ) : (
           <p className="text-center text-[11px] text-[var(--muted)] mb-4">
-            💡 اضغط النص لكشف الكلمة التالية وقارن بحفظك
+            <MiniIcon name="spark" /> اضغط النص لكشف الكلمة التالية وقارن بحفظك
           </p>
         )}
 
@@ -151,7 +152,7 @@ export default function MemorizeQuizModal({ surah, ayahs, onClose }: MemorizeQui
             </button>
           )}
           <button className="btn-ghost !py-2 text-sm" onClick={nextAyah}>
-            🔄 آية أخرى
+            <MiniIcon name="repeat" /> آية أخرى
           </button>
         </div>
       </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useRef, useState, useMemo, type CSSProperties, type MouseEvent } from "react";
 import type {
   AppSettings,
@@ -181,7 +182,7 @@ export default function Reader({
     if (!surah || saving) return;
     setSaving(true);
     const reciterInfo = getReciter(settings.reciter);
-    onToast(`💾 جاري حفظ سورة ${surah.name} كاملة على جهازك...`);
+    onToast(`جاري حفظ سورة ${surah.name} كاملة على جهازك...`);
     try {
       await downloadSurahPackage(
         settings.reciter,
@@ -193,9 +194,9 @@ export default function Reader({
           fetchTranslation: () => fetchTranslation(surah.number),
         }
       );
-      onToast(`✅ حُفظت سورة ${surah.name} كاملة — تعمل الآن بدون إنترنت`);
+      onToast(`حُفظت سورة ${surah.name} كاملة — تعمل الآن بدون إنترنت`);
     } catch {
-      onToast("⚠ تعذر الحفظ الكامل — تحقق من اتصالك وحاول مجدداً");
+      onToast("تعذر الحفظ الكامل — تحقق من اتصالك وحاول مجدداً");
     } finally {
       setSaving(false);
     }
@@ -236,7 +237,7 @@ export default function Reader({
   if (!surah) {
     return (
       <div className="card text-center py-24 fade-in">
-        <p className="text-5xl mb-4">📖</p>
+        <p className="text-5xl mb-4"><MiniIcon name="book" /></p>
         <p className="text-xl font-headings text-[var(--gold)] mb-2">المصحف</p>
         <p className="text-[var(--muted)]">
           اختر سورة من{" "}
@@ -325,7 +326,7 @@ export default function Reader({
     setReveal((prev) => {
       const cur = prev[i] ?? 0;
       const next = cur >= 1 ? 0 : Math.min(1, cur + revealStep);
-      if (next >= 1) onToast("أتممت إفصاح الآية ✓ راجعها ثم اضغطها مرة أخرى للتسميع");
+      if (next >= 1) onToast("أتممت إفصاح الآية  راجعها ثم اضغطها مرة أخرى للتسميع");
       return { ...prev, [i]: next };
     });
   };
@@ -500,14 +501,14 @@ export default function Reader({
               const order = ["continuous", "byline", "mushaf"] as const;
               const next = order[(order.indexOf(settings.displayMode) + 1) % order.length];
               onSettings((p) => ({ ...p, displayMode: next }));
-              if (next === "mushaf") onToast("📕 وضع صفحات المصحف — 604 صفحات كالمصحف المطبوع");
+              if (next === "mushaf") onToast("وضع صفحات المصحف — 604 صفحات كالمصحف المطبوع");
             }}
           >
             {settings.displayMode === "continuous"
-              ? "📜 عرض: مصحف متصل"
+              ? <><MiniIcon name="book" /> عرض: مصحف متصل</>
               : settings.displayMode === "byline"
-              ? "📄 عرض: آية بسطر"
-              : "📕 عرض: صفحات المصحف"}
+              ? <><MiniIcon name="copy" /> عرض: آية بسطر</>
+              : <><MiniIcon name="book" /> عرض: صفحات المصحف</>}
           </button>
 
           {/* تلوين التجويد */}
@@ -516,10 +517,10 @@ export default function Reader({
             title="تلوين أحكام التجويد: المد أزرق، الغنّة أخضر، القلقلة أحمر..."
             onClick={() => {
               onSettings((p) => ({ ...p, showTajweed: !p.showTajweed }));
-              onToast(!settings.showTajweed ? "🎨 تلوين التجويد مُفعَّل" : "أُوقف تلوين التجويد");
+              onToast(!settings.showTajweed ? "تلوين التجويد مُفعَّل" : "أُوقف تلوين التجويد");
             }}
           >
-            {settings.showTajweed ? "🎨 التجويد: مفعّل" : "🎨 تلوين التجويد"}
+            {settings.showTajweed ? <><MiniIcon name="settings" /> التجويد: مفعّل</> : <><MiniIcon name="settings" /> تلوين التجويد</>}
           </button>
 
           {/* اختبار الحفظ */}
@@ -528,7 +529,7 @@ export default function Reader({
             title="اختبر حفظك: تظهر أول كلمة من الآية وأنت تكملها"
             onClick={() => setQuizOpen(true)}
           >
-            🎯 اختبار الحفظ
+            <MiniIcon name="target" /> اختبار الحفظ
           </button>
 
           {/* التسميع الصوتي — تفريغ محلي بنموذج مفتوح المصدر */}
@@ -537,7 +538,7 @@ export default function Reader({
             title="اسمِع حفظك بالمايك — يقيّم تلاوتك كلمة كلمة على جهازك بلا سيرفر"
             onClick={() => setReciteOpen(true)}
           >
-            🎤 تسميع صوتي
+            <MiniIcon name="mic" /> تسميع صوتي
           </button>
 
           {/* لعبة تركيب الكلمات */}
@@ -546,7 +547,7 @@ export default function Reader({
             title="لعبة: اضغط كلمتين لتبديلهما حتى تستقيم الآية"
             onClick={() => setGameOpen(true)}
           >
-            🧩 لعبة
+            <MiniIcon name="grid" /> لعبة
           </button>
 
           {/* دفتري: ملاحظاتي + سجل التفاسير + مراجعة اليوم + درجات */}
@@ -555,7 +556,7 @@ export default function Reader({
             title="دفترك الدراسي: ملاحظات، سجل التفسيرات، كلماتك الخاطئة، مراجعة اليوم، درجات الحفظ"
             onClick={() => setNotebookOpen(true)}
           >
-            📓 دفتري
+            <MiniIcon name="book" /> دفتري
           </button>
 
           {/* مقارنة روايتين جنباً إلى جنب */}
@@ -564,7 +565,7 @@ export default function Reader({
             title="قارن نسختين من نص القرآن كلمة-كلمة مع إبراز الاختلافات"
             onClick={() => setCompareOpen(true)}
           >
-            ⚖️ مقارنة
+            <MiniIcon name="compare" /> مقارنة
           </button>
 
           {/* قاموس الجذور */}
@@ -576,7 +577,7 @@ export default function Reader({
               setDictOpen(true);
             }}
           >
-            📖 جذور
+            <MiniIcon name="book" /> جذور
           </button>
 
           {/* حفظ السورة كاملة بدون نت (نص + تلاوة + تفسير + ترجمة) */}
@@ -587,10 +588,10 @@ export default function Reader({
             disabled={saving}
           >
             {saving
-              ? "⏳ جاري الحفظ..."
+              ? <><MiniIcon name="clock" /> جاري الحفظ...</>
               : isSurahOffline
-              ? "📴 محفوظة بدون نت"
-              : "💾 حفظ بدون نت"}
+              ? <><MiniIcon name="offline" /> محفوظة بدون نت</>
+              : <><MiniIcon name="download" /> حفظ بدون نت</>}
           </button>
 
           {/* وضع الحفظ (تسميع): إخفاء النص تدريجياً */}
@@ -601,11 +602,11 @@ export default function Reader({
               onSettings((p) => ({ ...p, memorize: !p.memorize }));
               if (!settings.memorize) {
                 setReveal({});
-                onToast("وضع الحفظ مُفعَّل 🧠 — اضغط الآية لكشف جزء منها");
+                onToast("وضع الحفظ مُفعَّل  — اضغط الآية لكشف جزء منها");
               }
             }}
           >
-            {settings.memorize ? "🧠 حفظ: يعمل" : "🧠 وضع الحفظ"}
+            {settings.memorize ? <><MiniIcon name="book" /> حفظ: يعمل</> : <><MiniIcon name="book" /> وضع الحفظ</>}
           </button>
 
           {/* ترجمة إنجليزية تحت الآية */}
@@ -614,14 +615,14 @@ export default function Reader({
             title="ترجمة إنجليزية تحت الآية"
             onClick={() => {
               onSettings((p) => ({ ...p, showTranslation: !p.showTranslation }));
-              onToast(!settings.showTranslation ? "🌐 الترجمة الإنجليزية مُفعَّلة" : "أُوقفت الترجمة الإنجليزية");
+              onToast(!settings.showTranslation ? "الترجمة الإنجليزية مُفعَّلة" : "أُوقفت الترجمة الإنجليزية");
             }}
           >
-            {settings.showTranslation ? "🌐 الترجمة: مفعّلة" : "🌐 الترجمة الإنجليزية"}
+            {settings.showTranslation ? <><MiniIcon name="globe" /> الترجمة: مفعّلة</> : <><MiniIcon name="globe" /> الترجمة الإنجليزية</>}
           </button>
 
           <button className="btn-ghost !py-1.5 text-xs" onClick={() => onToggleFavorite(surah)}>
-            {isFav ? "❤️ في المفضلة" : "🤍 إضافة للمفضلة"}
+            {isFav ? <><MiniIcon name="heart" /> في المفضلة</> : <><MiniIcon name="heart" /> إضافة للمفضلة</>}
           </button>
 
           <button
@@ -629,7 +630,7 @@ export default function Reader({
             onClick={() => onToggleCompleted(surah.number)}
             title="عند الأتمام عدّها في متتبّع الختمة"
           >
-            {isCompleted(surah.number) ? "✅ أتممت السورة" : "☑ أتممت السورة"}
+            {isCompleted(surah.number) ? <><MiniIcon name="check" /> أتممت السورة</> : <><MiniIcon name="check" /> أتممت السورة</>}
           </button>
 
           {/* تنقّل سريع بين السور */}
@@ -639,7 +640,7 @@ export default function Reader({
               title="السورة السابقة"
               onClick={() => onSurahNav(-1)}
             >
-              ⏭
+              <MiniIcon name="next" label="التالي" />
             </button>
             <button
               className="px-3 py-1.5 text-sm border-x border-[var(--border)] text-[var(--gold)]"
@@ -652,7 +653,7 @@ export default function Reader({
               title="السورة التالية"
               onClick={() => onSurahNav(1)}
             >
-              ⏮
+              <MiniIcon name="prev" label="السابق" />
             </button>
           </div>
 
@@ -663,13 +664,13 @@ export default function Reader({
               const full = `سورة ${surah.name}\n\n${text}`;
               try {
                 await navigator.clipboard.writeText(full);
-                onToast("تم نسخ السورة كاملة ✓");
+                onToast("تم نسخ السورة كاملة ");
               } catch {
                 onToast("تعذر النسخ");
               }
             }}
           >
-            📋 نسخ السورة
+            <MiniIcon name="copy" /> نسخ السورة
           </button>
         </div>
       </div>
@@ -767,20 +768,20 @@ export default function Reader({
                             {translations[n]}
                           </p>
                         ) : transLoading ? (
-                          <p className="text-[11px] text-[var(--muted)] mt-2">🌐 جاري تحميل الترجمة...</p>
+                          <p className="text-[11px] text-[var(--muted)] mt-2"><MiniIcon name="globe" /> جاري تحميل الترجمة...</p>
                         ) : null)}
                       <div className="flex gap-2 mt-3 flex-wrap opacity-80">
                         <button
                           className="btn-ghost !px-3 !py-1 !text-xs"
                           onClick={() => onOpenTafsir(surah.number, n)}
                         >
-                          🧠 التفسير
+                          <MiniIcon name="book" /> التفسير
                         </button>
                         <button
                           className="btn-ghost !px-3 !py-1 !text-xs"
                           onClick={() => onPlayFrom(i)}
                         >
-                          ▶ تلاوة من هنا
+                          <MiniIcon name="play" /> تلاوة من هنا
                         </button>
                         <button
                           className="btn-ghost !px-3 !py-1 !text-xs"
@@ -788,13 +789,13 @@ export default function Reader({
                             onToggleAyahBookmark(surah, n, ayah.text_uthmani)
                           }
                         >
-                          {marked ? "★ محفوظة" : "🔖 حفظ الآية"}
+                          {marked ? <><MiniIcon name="spark" /> محفوظة</> : <><MiniIcon name="bookmark" /> حفظ الآية</>}
                         </button>
                         <button
                           className="btn-ghost !px-3 !py-1 !text-xs"
                           onClick={() => onShare(surah, n, ayah.text_uthmani)}
                         >
-                          📤 مشاركة
+                          <MiniIcon name="share" /> مشاركة
                         </button>
                         <button
                           className="btn-ghost !px-3 !py-1 !text-xs"
@@ -806,20 +807,20 @@ export default function Reader({
                             });
                             onToast(
                               r === "shared"
-                                ? "🖼 شُاركت صورة الآية ✓"
+                                ? "شُاركت صورة الآية "
                                 : r === "downloaded"
-                                ? "🖼 نُزّلت صورة الآية — شاركها من صورك"
+                                ? "نُزّلت صورة الآية — شاركها من صورك"
                                 : "تعذر توليد الصورة"
                             );
                           }}
                           title="توليد صورة جميلة بالآية ومشاركتها مباشرة"
                         >
-                          🖼 صورة
+                          <MiniIcon name="image" /> صورة
                         </button>
                         <button
                           className="btn-ghost !px-3 !py-1 !text-xs"
                           onClick={async () => {
-                            onToast("🖼 جاري تجهيز الصورة مع التفسير...");
+                            onToast("جاري تجهيز الصورة مع التفسير...");
                             try {
                               const t = await fetchTafsir(surah.number, n, "ar.muyassar");
                               const r = await shareAyahImage(
@@ -828,9 +829,9 @@ export default function Reader({
                               );
                               onToast(
                                 r === "shared"
-                                  ? "🖼 شُاركت الصورة مع التفسير ✓"
+                                  ? "شُاركت الصورة مع التفسير "
                                   : r === "downloaded"
-                                  ? "🖼 نُزّلت الصورة مع التفسير — شاركها من صورك"
+                                  ? "نُزّلت الصورة مع التفسير — شاركها من صورك"
                                   : "تعذر توليد الصورة"
                               );
                             } catch {
@@ -839,7 +840,7 @@ export default function Reader({
                           }}
                           title="صورة الآية مع التفسير الميسّر أسفلها"
                         >
-                          🖼 صورة + تفسير
+                          <MiniIcon name="image" /> صورة + تفسير
                         </button>
                       </div>
                     </div>
@@ -898,7 +899,7 @@ export default function Reader({
       {/* تنبيه الترجمة في عرض المصحف المتصل */}
       {continuous && !loading && ayahs.length > 0 && settings.showTranslation && (
         <p className="text-center text-[11px] text-[var(--muted)] mt-4">
-          🌐 الترجمة الإنجليزية تظهر تحت كل آية في عرض «آية بسطر» — بدّل العرض من الأعلى لرؤيتها
+          <MiniIcon name="globe" /> الترجمة الإنجليزية تظهر تحت كل آية في عرض «آية بسطر» — بدّل العرض من الأعلى لرؤيتها
         </p>
       )}
 
@@ -918,10 +919,10 @@ export default function Reader({
             onClick={() => {
               onPlayFrom(menu.ayahIndex);
               setMenu(null);
-              onToast("بدأت التلاوة من هذه الآية ▶");
+              onToast("بدأت التلاوة من هذه الآية ");
             }}
           >
-            ▶ تلاوة من هنا
+            <MiniIcon name="play" /> تلاوة من هنا
           </button>
           <button
             onClick={() => {
@@ -929,7 +930,7 @@ export default function Reader({
               setMenu(null);
             }}
           >
-            🧠 التفسير
+            <MiniIcon name="book" /> التفسير
           </button>
           <button
             onClick={() => {
@@ -937,7 +938,7 @@ export default function Reader({
               setMenu(null);
             }}
           >
-            {isAyahBookmarked(surah.number, menuAyahNumber) ? "★ إزالة الحفظ" : "🔖 حفظ الآية"}
+            {isAyahBookmarked(surah.number, menuAyahNumber) ? <><MiniIcon name="spark" /> إزالة الحفظ</> : <><MiniIcon name="bookmark" /> حفظ الآية</>}
           </button>
           <button
             onClick={async () => {
@@ -945,14 +946,14 @@ export default function Reader({
                 await navigator.clipboard.writeText(
                   `﴿ ${currentMenuAyah.text_uthmani} ﴾\n— سورة ${surah.name}، الآية ${menuAyahNumber}`
                 );
-                onToast("تم نسخ الآية ✓");
+                onToast("تم نسخ الآية ");
               } catch {
                 onToast("تعذر النسخ");
               }
               setMenu(null);
             }}
           >
-            📋 نسخ
+            <MiniIcon name="copy" /> نسخ
           </button>
           <button
             onClick={() => {
@@ -960,7 +961,7 @@ export default function Reader({
               setMenu(null);
             }}
           >
-            📤 مشاركة
+            <MiniIcon name="share" /> مشاركة
           </button>
           <button
             onClick={async () => {
@@ -971,15 +972,15 @@ export default function Reader({
               });
               onToast(
                 r === "shared"
-                  ? "🖼 شُاركت صورة الآية ✓"
+                  ? "شُاركت صورة الآية "
                   : r === "downloaded"
-                  ? "🖼 نُزّلت صورة الآية — شاركها من صورك"
+                  ? "نُزّلت صورة الآية — شاركها من صورك"
                   : "تعذر توليد الصورة"
               );
               setMenu(null);
             }}
           >
-            🖼 مشاركة كصورة
+            <MiniIcon name="image" /> مشاركة كصورة
           </button>
         </div>
       )}
@@ -988,7 +989,7 @@ export default function Reader({
       {!loading && ayahs.length > 0 && (
         <p className="text-center text-[11px] text-[var(--muted)] opacity-60 mt-4">
           {settings.memorize
-            ? "🧠 وضع الحفظ: اضغط على الآية لكشف جزء منها (ثلاث نقرات للمكاشفة الكاملة) — الإحصاءات تسجّل قراءتك تلقائياً"
+            ? <><MiniIcon name="book" /> وضع الحفظ: اضغط على الآية لكشف جزء منها (ثلاث نقرات للمكاشفة الكاملة) — الإحصاءات تسجّل قراءتك تلقائياً</>
             : "اضغط على أي آية لعرض قائمة (تلاوة، تفسير، حفظ، مشاركة) · يتم حفظ آخر قراءة تلقائياً أثناء التمرير"}
         </p>
       )}
@@ -1037,7 +1038,7 @@ export default function Reader({
           }}
           className="fade-in"
         >
-          ⬆
+          <MiniIcon name="up" label="أعلى الصفحة" />
         </button>
       )}
     </div>

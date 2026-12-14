@@ -37,7 +37,7 @@ export function downloadEntries(): DownloadEntry[] {
       {
         title: "مثبّت ويندوز (EXE)",
         desc: "تثبيت كامل على ويندوز مع اختصار سطح المكتب ودليل قائمة ابدأ.",
-        icon: "🪟",
+        icon: "device",
         kind: "exe-setup",
         note: "ويندوز 10/11 — 64 بت",
         approxMB: "≈115 MB",
@@ -48,7 +48,7 @@ export function downloadEntries(): DownloadEntry[] {
       {
         title: "نسخة محمولة (EXE)",
         desc: "يعمل مباشرة دون تثبيت — انسخ الملف في أي مجلد أو USB وشغّل.",
-        icon: "🧳",
+        icon: "device",
         kind: "exe-portable",
         note: "مناسب للنقل على فلاش ميموري",
         approxMB: "≈115 MB",
@@ -57,14 +57,14 @@ export function downloadEntries(): DownloadEntry[] {
     ),
     entry(
       {
-        title: "أندرويد 2.9.1 · APK",
+        title: "أندرويد 2.9.2 · APK",
         desc: "نسخة تجريبية تشمل مكتبة المعرفة وترجمة الآيات.",
-        icon: "🤖",
+        icon: "phone",
         kind: "apk",
         note: "أندرويد 6.0 وما فوق",
         approxMB: "≈5 MB",
       },
-      `Quran-2.9.1-debug.apk`
+      `Quran-2.9.2-debug.apk`
     ),
   ];
 }
@@ -79,7 +79,7 @@ export function isExternalDownload(file: string): boolean {
 }
 
 export function downloadUrl(file: string): string {
-  if (file === "Quran-2.9.1-debug.apk") return "/" + file;
+  if (file === "Quran-2.9.2-debug.apk") return "/" + file;
   // GitHub Release يستبدل المسافات بالنقاط في أسماء ملفات المرفقات
   const urlName = file.replace(/\s+/g, ".");
   return `https://github.com/${GIT_USER}/${GIT_REPO}/releases/download/v${APP_VERSION}/${urlName}`;

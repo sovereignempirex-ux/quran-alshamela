@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useState } from "react";
 import type { BookmarkAyah, FavoriteSurah, SectionId } from "@/lib/types";
 import { toEasternNumbers } from "@/lib/utils";
@@ -31,7 +32,7 @@ export default function FavoritesSection({
 
   return (
     <div className="fade-in">
-      <h2 className="section-title text-center mb-5">❤️ المفضلة والحفظ</h2>
+      <h2 className="section-title text-center mb-5"><MiniIcon name="heart" /> المفضلة والحفظ</h2>
 
       {/* تبويبات */}
       <div className="flex justify-center gap-3 mb-8">
@@ -43,7 +44,7 @@ export default function FavoritesSection({
           }`}
           onClick={() => setTab("surahs")}
         >
-          📖 السور ({toEasternNumbers(favorites.length)})
+          <MiniIcon name="book" /> السور ({toEasternNumbers(favorites.length)})
         </button>
         <button
           className={`px-6 py-2.5 rounded-full text-sm transition-all border ${
@@ -53,14 +54,14 @@ export default function FavoritesSection({
           }`}
           onClick={() => setTab("ayahs")}
         >
-          🔖 الآيات المحفوظة ({toEasternNumbers(bookmarks.length)})
+          <MiniIcon name="bookmark" /> الآيات المحفوظة ({toEasternNumbers(bookmarks.length)})
         </button>
       </div>
 
       {tab === "surahs" && (
         <>
           {favorites.length === 0 ? (
-            <EmptyHint text="لا توجد سور مفضلة بعد — افتح قائمة السور واضغط على 🤍 لإضافة سورة">
+            <EmptyHint text="لا توجد سور مفضلة بعد — افتح قائمة السور واضغط على  لإضافة سورة">
               <button className="btn mt-4" onClick={() => onGoto("surahs")}>
                 تصفح السور
               </button>
@@ -74,7 +75,7 @@ export default function FavoritesSection({
                     title="إزالة من المفضلة"
                     onClick={() => onToggleFavorite(s)}
                   >
-                    ✕
+                    <MiniIcon name="close" label="إغلاق" />
                   </button>
                   <h3 className="font-headings text-2xl font-bold text-[var(--gold)] mb-1">
                     {s.name}
@@ -114,7 +115,7 @@ export default function FavoritesSection({
                       onToggleAyahBookmark(b.surahNumber, b.ayahNumber, b.text)
                     }
                   >
-                    ✕
+                    <MiniIcon name="close" label="إغلاق" />
                   </button>
 
                   <p className="font-quran text-xl leading-9 mt-4">{b.text}</p>
@@ -151,7 +152,7 @@ function EmptyHint({
 }) {
   return (
     <div className="text-center py-20">
-      <p className="text-5xl mb-4">🌙</p>
+      <p className="text-5xl mb-4"><MiniIcon name="moon" label="الوضع الليلي" /></p>
       <p className="text-[var(--muted)] max-w-md mx-auto leading-7">{text}</p>
       {children}
     </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useState } from "react";
 import { downloadEntries, downloadUrl, releasesApiUrl, type DownloadEntry } from "@/lib/downloads";
 import { toEasternNumbers } from "@/lib/utils";
@@ -79,7 +80,7 @@ export default function DownloadsSection() {
     // داخل التطبيقات (EXE/APK) لا داعي لقسم التنزيل
     return (
       <div className="card !rounded-3xl text-center py-16 fade-in">
-        <p className="text-5xl mb-4">✅</p>
+        <p className="text-5xl mb-4"><MiniIcon name="check" /></p>
         <p className="text-xl font-headings text-[var(--gold)] mb-2">أنت تستخدم التطبيق المثبّت</p>
         <p className="text-[var(--muted)]">
           هذا القسم متاح في نسخة الويب فقط — لتوزيع الحزم افتح موقع التطبيق من المتصفح.
@@ -92,7 +93,7 @@ export default function DownloadsSection() {
     <div className="fade-in space-y-5">
       {/* رأس القسم */}
       <div className="card !rounded-3xl text-center">
-        <p className="text-5xl mb-3">📥</p>
+        <p className="text-5xl mb-3"><MiniIcon name="download" label="تنزيل" /></p>
         <h2 className="font-headings text-2xl md:text-3xl font-bold text-[var(--gold)]">
           تنزيل تطبيق «مصحف الشاملة»
         </h2>
@@ -110,7 +111,7 @@ export default function DownloadsSection() {
           const available = !pending && st?.ok;
           return (
             <div key={e.file} className="card !rounded-3xl flex flex-col items-center text-center !p-6">
-              <p className="text-4xl mb-3">{e.icon}</p>
+              <p className="text-4xl mb-3"><MiniIcon name={e.icon} /></p>
               <p className="font-headings font-bold text-[var(--gold)]">{e.title}</p>
               <p className="text-xs text-[var(--muted)] mt-2 flex-1 leading-5">{e.desc}</p>
 
@@ -131,11 +132,11 @@ export default function DownloadsSection() {
                   className="btn mt-4 !w-full !py-2.5 text-sm"
                   title={`تنزيل ${e.file}`}
                 >
-                  ⬇️ تنزيل الملف
+                  <MiniIcon name="download" /> تنزيل الملف
                 </a>
               ) : (
                 <button className="btn-ghost mt-4 !w-full !py-2.5 text-sm" disabled style={{ opacity: 0.5 }}>
-                  {pending ? "⏳ جاري الفحص" : "🚫 غير متاح"}
+                  {pending ? <><MiniIcon name="clock" /> جاري الفحص</> : <><MiniIcon name="close" /> غير متاح</>}
                 </button>
               )}
 
@@ -156,7 +157,7 @@ export default function DownloadsSection() {
         />
         <div className="flex-1 min-w-60">
           <p className="font-headings text-lg font-bold text-[var(--gold)] mb-1">
-            ☕ ادعم استمرار المشروع على Ko-fi
+            <MiniIcon name="cup" /> ادعم استمرار المشروع على Ko-fi
           </p>
           <p className="text-sm text-[var(--muted)] leading-6">
             التطبيق مجاني بالكامل — تطويرك يكلّف وقتاً وجهداً. ساعدنا على إبقاء التطبيق
@@ -176,7 +177,7 @@ export default function DownloadsSection() {
 
       {/* تعليمات التثبيت */}
       <div className="card !rounded-3xl !p-6 text-sm leading-7">
-        <p className="font-headings text-[var(--gold)] font-bold mb-3">📌 تعليمات سريعة</p>
+        <p className="font-headings text-[var(--gold)] font-bold mb-3"><MiniIcon name="bookmark" /> تعليمات سريعة</p>
         <ol className="list-decimal ps-6 space-y-2 text-[var(--muted)]">
           <li>
             <b className="text-[var(--gold)]">ويندوز:</b> شغّل «مثبّت ويندوز» واتبع الخطوات — أو استخدم «النسخة المحمولة» دون تثبيت.

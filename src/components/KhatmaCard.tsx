@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import type { FavoriteSurah } from "@/lib/types";
 import { toEasternNumbers } from "@/lib/utils";
 
@@ -20,7 +21,7 @@ export default function KhatmaCard({
   return (
     <div className="card !p-6">
       <div className="flex items-center justify-between mb-4 flex-wrap gap-2">
-        <h3 className="section-title !text-xl">🕋 متتبّع الختمة</h3>
+        <h3 className="section-title !text-xl"><MiniIcon name="prayer" /> متتبّع الختمة</h3>
         {done > 0 && (
           <button
             className="btn-ghost !py-1 !px-3 text-[11px] text-[var(--danger)]"
@@ -61,9 +62,9 @@ export default function KhatmaCard({
         <div className="flex-1 min-w-[180px]">
           <p className="leading-7 text-sm">
             أكملت <span className="text-[var(--gold)] font-bold">{toEasternNumbers(done)}</span> من{" "}
-            {toEasternNumbers(114)} سورة — {done === 0 && "ابدأ طريقك نحو الختمة ✨"}
-            {done > 0 && done < 114 && "واصل، تأتيك الختمة بإذن الله 🤲"}
-            {done === 114 && "ما شاء الله، كتمت القرآن كاملاً! تقبّل الله 🎉"}
+            {toEasternNumbers(114)} سورة — {done === 0 && "ابدأ طريقك نحو الختمة "}
+            {done > 0 && done < 114 && "واصل، تأتيك الختمة بإذن الله "}
+            {done === 114 && "ما شاء الله، كتمت القرآن كاملاً! تقبّل الله "}
           </p>
           {lastCompleted && (
             <p className="text-[11px] text-[var(--muted)] mt-2 opacity-80">

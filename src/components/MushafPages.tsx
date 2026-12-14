@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useCallback, useEffect, useState } from "react";
 import type { Ayah } from "@/lib/types";
 import { fetchPageVerses, fetchSurahPages } from "@/lib/api";
@@ -94,7 +95,7 @@ export default function MushafPages({ surahNumber, onToast }: MushafPagesProps) 
       {/* شريط التنقل بين الصفحات */}
       <div className="card !rounded-2xl !p-3 mb-4 flex items-center justify-between gap-2">
         <button className="btn-ghost !py-1.5 !px-4 text-xs" onClick={() => nav(1)}>
-          الصفحة التالية ⏮
+          الصفحة التالية <MiniIcon name="prev" />
         </button>
         <div className="text-center">
           <p className="font-headings text-lg font-bold text-[var(--gold)]">
@@ -106,7 +107,7 @@ export default function MushafPages({ surahNumber, onToast }: MushafPagesProps) 
           </p>
         </div>
         <button className="btn-ghost !py-1.5 !px-4 text-xs" onClick={() => nav(-1)}>
-          ⏭ الصفحة السابقة
+          <MiniIcon name="next" /> الصفحة السابقة
         </button>
       </div>
 
@@ -147,7 +148,7 @@ export default function MushafPages({ surahNumber, onToast }: MushafPagesProps) 
 
       {/* معلومة */}
       <p className="text-center text-[11px] text-[var(--muted)] opacity-60 mt-4">
-        📕 وضع المصحف بالصفحات — مثل المصحف المطبوع تماماً (604 صفحة)
+        <MiniIcon name="book" /> وضع المصحف بالصفحات — مثل المصحف المطبوع تماماً (604 صفحة)
       </p>
     </div>
   );

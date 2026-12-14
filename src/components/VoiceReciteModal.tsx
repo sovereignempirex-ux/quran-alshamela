@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Ayah, SurahMeta } from "@/lib/types";
 import {
@@ -157,7 +158,7 @@ export default function VoiceReciteModal({ surah, ayahs, onClose }: VoiceReciteP
       <>
         <div className="modal-backdrop" onClick={onClose} />
         <div className="modal-box right-1/2 translate-x-1/2 top-1/2 -translate-y-1/2 w-[min(94vw,560px)] p-6 md:p-8 text-center">
-          <p className="text-4xl mb-3">🎤</p>
+          <p className="text-4xl mb-3"><MiniIcon name="mic" label="الميكروفون" /></p>
           <h3 className="section-title !text-xl mb-2">التسميع الصوتي غير مدعوم</h3>
           <p className="text-sm text-[var(--muted)] mb-4">
             جهازك أو متصفحك لا يدعم تسجيل الصوت. جرب متصفحاً أحدث أو تطبيق EXE/APK.
@@ -182,7 +183,7 @@ export default function VoiceReciteModal({ surah, ayahs, onClose }: VoiceReciteP
       <div className="modal-backdrop" onClick={phase === "recording" ? undefined : onClose} />
       <div className="modal-box right-1/2 translate-x-1/2 top-1/2 -translate-y-1/2 w-[min(94vw,640px)] max-h-[88vh] overflow-y-auto p-6 md:p-8">
         <div className="flex items-center justify-between mb-3">
-          <h3 className="section-title !text-xl">🎤 التسميع الصوتي</h3>
+          <h3 className="section-title !text-xl"><MiniIcon name="mic" /> التسميع الصوتي</h3>
           <button
             className="btn-ghost !px-3 !py-1 text-xs"
             onClick={() => {
@@ -190,14 +191,14 @@ export default function VoiceReciteModal({ surah, ayahs, onClose }: VoiceReciteP
               else onClose();
             }}
           >
-            ✕
+            <MiniIcon name="close" label="إغلاق" />
           </button>
         </div>
 
         <p className="text-xs text-[var(--muted)] mb-4">
           سورة {surah.name} — سجّل تسميعك بالمايك والذكاء يقارنها بالآية كلمة كلمة
           <span className="block mt-1 opacity-70">
-            🔒 يُعالَج الصوت كلياً على جهازك بنموذج مفتوح المصدر — لا يُرسَل لأي سيرفر
+            <MiniIcon name="lock" /> يُعالَج الصوت كلياً على جهازك بنموذج مفتوح المصدر — لا يُرسَل لأي سيرفر
           </span>
         </p>
 
@@ -257,7 +258,7 @@ export default function VoiceReciteModal({ surah, ayahs, onClose }: VoiceReciteP
               className="btn !py-3 !px-10 text-base rounded-full"
               onClick={startRecording}
             >
-              🎙 ابدأ التسميع
+              <MiniIcon name="mic" /> ابدأ التسميع
             </button>
             <p className="text-[11px] text-[var(--muted)] mt-3">
               أول مرة يُنزَّل نموذج التعرف الصوتي (~40MB) ثم يعمل بدون إنترنت
@@ -277,7 +278,7 @@ export default function VoiceReciteModal({ surah, ayahs, onClose }: VoiceReciteP
                 fontSize: 40,
               }}
             >
-              🎙
+              <MiniIcon name="mic" label="الميكروفون" />
             </div>
             <p className="text-2xl font-bold text-[var(--danger)] mb-1" dir="ltr">
               {Math.floor(recSeconds / 60)}:{String(recSeconds % 60).padStart(2, "0")}
@@ -285,7 +286,7 @@ export default function VoiceReciteModal({ surah, ayahs, onClose }: VoiceReciteP
             <p className="text-xs text-[var(--muted)] mb-5">يسجّل الآن... اقرأ الآيات بصوت واضح</p>
             <div className="flex gap-2 justify-center">
               <button className="btn !py-2.5 text-sm" onClick={stopAndProcess}>
-                ⏹ انتهيت — قيّم تسميعي
+                <MiniIcon name="stop" /> انتهيت — قيّم تسميعي
               </button>
               <button className="btn-ghost !py-2.5 text-sm" onClick={cancelRecording}>
                 إلغاء
@@ -341,7 +342,7 @@ export default function VoiceReciteModal({ surah, ayahs, onClose }: VoiceReciteP
                         ? { color: "#2ecc71" }
                         : { color: "var(--danger)", textDecoration: "underline dotted" }
                     }
-                    title={w.status === "ok" ? "صحيحة ✓" : "لم تُقرأ ✗"}
+                    title={w.status === "ok" ? "صحيحة " : "لم تُقرأ "}
                   >
                     {w.word}{" "}
                   </span>
@@ -353,7 +354,7 @@ export default function VoiceReciteModal({ surah, ayahs, onClose }: VoiceReciteP
             {grade.extras.length > 0 && (
               <div className="rounded-xl p-3 mb-3 border border-[var(--border)] text-xs">
                 <p className="text-[var(--muted)] mb-1">
-                  🗣 قلت كلمات لم توجد في الآية (خطأ أو تشويه):
+                  <MiniIcon name="mic" /> قلت كلمات لم توجد في الآية (خطأ أو تشويه):
                 </p>
                 <p dir="rtl" className="text-[var(--danger)]">
                   {grade.extras.slice(0, 25).join(" · ")}
@@ -363,12 +364,12 @@ export default function VoiceReciteModal({ surah, ayahs, onClose }: VoiceReciteP
             )}
 
             <p className="text-[11px] text-[var(--muted)] text-center mb-4">
-              🟩 أخضر = صحيحة · 🟥 أحمر = ناقصة أو خاطئة — أعد المحاولة لتحسين نتيجتك
+              <MiniIcon name="check" /> أخضر = صحيحة · <MiniIcon name="alert" /> أحمر = ناقصة أو خاطئة — أعد المحاولة لتحسين نتيجتك
             </p>
 
             <div className="flex gap-2 justify-center flex-wrap">
               <button className="btn !py-2 text-sm" onClick={reset}>
-                🔄 حاول مرة أخرى
+                <MiniIcon name="repeat" /> حاول مرة أخرى
               </button>
               <button
                 className="btn-ghost !py-2 text-sm"
@@ -379,7 +380,7 @@ export default function VoiceReciteModal({ surah, ayahs, onClose }: VoiceReciteP
                   setTo(next);
                 }}
               >
-                ⏭ الآية التالية
+                <MiniIcon name="next" /> الآية التالية
               </button>
               <button className="btn-ghost !py-2 text-sm" onClick={onClose}>
                 إغلاق

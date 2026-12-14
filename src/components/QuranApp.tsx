@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import { useCallback, useEffect, useRef, useState } from "react";
 import type {
   AppSettings,
@@ -307,7 +308,7 @@ export default function QuranApp() {
     const full = `﴿ ${text} ﴾\n— سورة ${surahMeta.name}، الآية ${ayahNumber}`;
     try {
       await navigator.clipboard.writeText(full);
-      toast("تم نسخ الآية ✓");
+      toast("تم نسخ الآية ");
     } catch {
       toast("تعذر النسخ");
     }
@@ -315,13 +316,13 @@ export default function QuranApp() {
 
   // مشاركة آية
   const shareAyah = async (surahMeta: SurahMeta, ayahNumber: number, text: string) => {
-    const full = `﴿ ${text} ﴾\n— سورة ${surahMeta.name}، الآية ${ayahNumber}\n\n📖 مصحف الشاملة الإلكتروني`;
+    const full = `﴿ ${text} ﴾\n— سورة ${surahMeta.name}، الآية ${ayahNumber}\n\n مصحف الشاملة الإلكتروني`;
     try {
       if (navigator.share) {
         await navigator.share({ title: "آية من القرآن الكريم", text: full });
       } else {
         await navigator.clipboard.writeText(full);
-        toast("تم نسخ الآية للمشاركة ✓");
+        toast("تم نسخ الآية للمشاركة ");
       }
     } catch {
       /* ألغى المستخدم */
@@ -513,7 +514,7 @@ export default function QuranApp() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-block"
-                  title="ادعمنا على Ko-fi ☕"
+                  title="ادعمنا على Ko-fi "
                 >
                   <img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi" height={30} loading="lazy" />
                 </a>
@@ -527,10 +528,10 @@ export default function QuranApp() {
               <div className="sm:text-right">
                 <h2 className="font-headings text-2xl font-bold">عمر · مطوّر مصحف الشاملة</h2>
                 <div dir="ltr" className="flex justify-center gap-4 text-sm underline underline-offset-4 flex-wrap">
-                  <a className="py-3" href="https://gravatar.com/omar705fd1fea64" target="_blank" rel="me noopener noreferrer">Gravatar ↗</a>
-                  <a className="py-3" href="https://github.com/sovereignempirex-ux" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                  <a className="py-3" href="https://bsky.app/profile/vanitasx000.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky ↗</a>
-                  <a className="py-3" href="https://vanitasx.com/" target="_blank" rel="noopener noreferrer">VanitasX ↗</a>
+                  <a className="py-3" href="https://gravatar.com/omar705fd1fea64" target="_blank" rel="me noopener noreferrer">Gravatar <MiniIcon name="external" /></a>
+                  <a className="py-3" href="https://github.com/sovereignempirex-ux" target="_blank" rel="noopener noreferrer">GitHub <MiniIcon name="external" /></a>
+                  <a className="py-3" href="https://bsky.app/profile/vanitasx000.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky <MiniIcon name="external" /></a>
+                  <a className="py-3" href="https://vanitasx.com/" target="_blank" rel="noopener noreferrer">VanitasX <MiniIcon name="external" /></a>
                 </div>
               </div>
             </section>
@@ -585,7 +586,7 @@ export default function QuranApp() {
               className="px-4 py-2.5 text-center text-sm z-[890]"
               style={{ position: "fixed", bottom: 0, insetInline: 0, background: "var(--danger)", color: "#fff" }}
             >
-              📵 لا يوجد اتصال بالإنترنت — ستصل بك السور والتفاسيرُ المحفوظة مسبقاً وستُحدَّث تلقائياً عند عودة الاتصال
+              <MiniIcon name="offline" /> لا يوجد اتصال بالإنترنت — ستصل بك السور والتفاسيرُ المحفوظة مسبقاً وستُحدَّث تلقائياً عند عودة الاتصال
             </div>
           )}
         </div>

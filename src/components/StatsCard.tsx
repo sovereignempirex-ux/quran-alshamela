@@ -1,5 +1,6 @@
 "use client";
 
+import MiniIcon from "./MiniIcon";
 import type { StatsData } from "@/lib/stats";
 import { bestStreak, currentStreak, getDay, last7, lastNDaysTotal } from "@/lib/stats";
 import { toEasternNumbers } from "@/lib/utils";
@@ -25,7 +26,7 @@ export default function StatsCard({ stats, goal, onGoal }: StatsCardProps) {
   return (
     <div className="card !p-6 md:!p-8">
       <div className="flex items-center justify-between flex-wrap gap-3 mb-5">
-        <h3 className="section-title !text-xl">📊 إحصاءات قراءتك</h3>
+        <h3 className="section-title !text-xl"><MiniIcon name="chart" /> إحصاءات قراءتك</h3>
         <div className="flex items-center gap-2">
           <span className="text-xs text-[var(--muted)]">الورد اليومي:</span>
           <div className="flex items-center gap-1 rounded-full border border-[var(--border)] px-2 py-0.5">
@@ -54,13 +55,13 @@ export default function StatsCard({ stats, goal, onGoal }: StatsCardProps) {
       <div className="mb-5">
         <div className="flex justify-between items-baseline mb-2 text-sm">
           <span className="text-[var(--gold)] font-bold">
-            🔥 سلسلة {toEasternNumbers(streak)} {streak === 1 ? "يوم" : "أيام"}
+            <MiniIcon name="chart" /> سلسلة {toEasternNumbers(streak)} {streak === 1 ? "يوم" : "أيام"}
             {best > streak && (
               <span className="text-[10px] text-[var(--muted)] font-normal"> · الأفضل {toEasternNumbers(best)}</span>
             )}
           </span>
           <span className={done ? "text-[var(--gold)] font-bold" : "text-[var(--muted)]"}>
-            {done ? `أتممت الورد ✓ ${toEasternNumbers(today.v)}` : `${toEasternNumbers(today.v)} / ${toEasternNumbers(goal)} آية`}
+            {done ? `أتممت الورد  ${toEasternNumbers(today.v)}` : `${toEasternNumbers(today.v)} / ${toEasternNumbers(goal)} آية`}
           </span>
         </div>
         <div
@@ -79,7 +80,7 @@ export default function StatsCard({ stats, goal, onGoal }: StatsCardProps) {
         </div>
         {done && (
           <p className="text-[11px] text-[var(--gold)] mt-2 opacity-80">
-            🌿 بارك الله فيك — أتممت وردك اليوم، أحل الله بركة في قراءتك
+            <MiniIcon name="check" /> بارك الله فيك — أتممت وردك اليوم، أحل الله بركة في قراءتك
           </p>
         )}
       </div>

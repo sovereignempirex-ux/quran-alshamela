@@ -53,5 +53,5 @@ export function ayahShareText(
   ayahNumber: number,
   text: string
 ): string {
-  return `﴿ ${text} ﴾\n— سورة ${surahName}، الآية ${ayahNumber}\n\n📖 مصحف الشاملة الإلكتروني`;
+  return `﴿ ${text} ﴾\n— سورة ${surahName}، الآية ${ayahNumber}\n\n مصحف الشاملة الإلكتروني`;
 }
