@@ -22,15 +22,26 @@ const scheherazade = Scheherazade_New({
   display: "swap",
 });
 
+const site = "https://quran-alshamela.vercel.app/";
+const title = "مصحف الشاملة | قراءة القرآن الكريم والاستماع إلى التلاوات والتفسير";
+const description = "اقرأ سور القرآن الكريم، واستمع إلى تلاوات القرّاء، وابحث في الآيات وراجع تفسيرها. تابع ختمتك واحفظ سورك المفضلة واستكشف ترجمات المعاني.";
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "مصحف الشاملة", url: site, inLanguage: "ar", description,
+};
+
 export const metadata: Metadata = {
-  title: {
-    default: "القرآن الكريم - مصحف الشاملة",
-    template: "%s | مصحف الشاملة",
-  },
-  description:
-    "مصحف إلكتروني شامل: تلاوات بصوت أشهر القرّاء، تفسير الآيات، البحث الفوري، المفضلة والعلامات المرجعية، آية اليوم — بتصميم أنيق يعمل على كل الأجهزة.",
+  metadataBase: new URL(site),
+  title, description,
   applicationName: "مصحف الشاملة",
-  keywords: ["القرآن", "المصحف", "تلاوات", "تفسير", "آية اليوم"],
+  alternates: { canonical: site },
+  openGraph: {
+    type: "website", siteName: "مصحف الشاملة", locale: "ar_AR",
+    title, description, url: site,
+    images: [{ url: "/icon.png", alt: "شعار مصحف الشاملة" }],
+  },
+  twitter: { card: "summary", title, description, images: ["/icon.png"] },
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -64,6 +75,7 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" data-theme="dark" suppressHydrationWarning>
       <head>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body
@@ -74,3 +86,4 @@ export default function RootLayout({
     </html>
   );
 }
+

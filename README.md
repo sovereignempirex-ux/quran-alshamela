@@ -1,20 +1,38 @@
-﻿# 📖 مصحف الشاملة — القرآن الكريم على الويب وسطح المكتب والجوال
-
 <div align="center">
+<img src="public/icon.png" width="96" alt="شعار مصحف الشاملة">
 
-[![Web — Vercel](https://img.shields.io/badge/ويب-Vercel%20إنتاج-000?style=flat-square&logo=vercel&logoColor=white)](https://quran-alshamela.vercel.app)
-[![v2.8.0](https://img.shields.io/badge/إصدار-2.8.0-D4AF37?style=flat-square)](#)
-[![License: MIT](https://img.shields.io/badge/رخصة-MIT-3B82F6?style=flat-square)](LICENSE)
-[![Next.js](https://img.shields.io/badge/Next.js-14-black?style=flat-square&logo=next.js)](#)
-[![Ko-fi](https://img.shields.io/badge/داعمنا%20على-Ko--fi-54b2c7?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/G6R42A0N73)
+# مصحف الشاملة
 
-**تطبيق قرآني متكامل: ويب + ويندوز + أندرويد — يعمل بلا سيرفر، وكل البيانات تُجلب مباشرة من إنترنت المستخدم**
+**اقرأ القرآن الكريم، واستمع إلى تلاوته، وتابع ختمتك من مكان واحد.**
 
-[نسخة الويب](https://quran-alshamela.vercel.app) · [تنزيل الحزم](https://github.com/sovereignempirex-ux/quran-alshamela/releases) · [ادعمنا ☕](https://ko-fi.com/G6R42A0N73)
+[افتح المصحف](https://quran-alshamela.vercel.app/) · [حمّل التطبيق](https://github.com/sovereignempirex-ux/quran-alshamela/releases) · [أبلغ عن مشكلة](https://github.com/sovereignempirex-ux/quran-alshamela/issues)
+
+![Next.js](https://img.shields.io/badge/Next.js-14-0d1421?logo=nextdotjs)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+[![MIT](https://img.shields.io/badge/License-MIT-D4AF37)](LICENSE)
+
+Arabic Quran reader for web, Windows and Android with recitation, tafsir and reading progress.
 
 </div>
 
----
+## دليل المكتبة
+
+| للوصول إلى | الخطوات |
+| --- | --- |
+| سورة محددة | افتح فهرس السور واكتب الاسم أو الرقم، مثل «الفاتحة» أو «١» |
+| ما تبقّى من الختمة | اختر «المتبقية» لمراجعة السور التي لم تسجّل إتمامها |
+| سورك المفضلة | اضغط على القلب بجانب السورة ثم اختر «المفضلة» |
+
+### مصادر المكتبة
+
+تفتح هذه الروابط المواد على مواقع الناشرين الأصليين.
+
+- [QuranEnc.com](https://quranenc.com/ar/home) — ترجمة معاني السورة المختارة وتصفّح اللغات الأخرى.
+- [HadeethEnc.com](https://hadeethenc.com/ar/home) — شروح الأحاديث النبوية وترجماتها.
+- [IslamHouse.com](https://islamhouse.com/ar/) — كتب ومقالات ومواد صوتية.
+
+<details>
+<summary>تفاصيل الميزات وسجل إصدار 2.8.0</summary>
 
 ## ✨ الميزات (ما الجديد في 2.8.0)
 
@@ -74,6 +92,8 @@
 | ⚖ مواقيت الصلاة | حسب موقعك (Method=4 جامعة أم القرى) |
 | 🔖 علامات مرجعية | حفظ الآيات واستئناف آخر قراءة تلقائياً |
 | 🌓 تلقائي | ليلي/نهاري/تلقائي + أرقام عربية شرقيّة |
+
+</details>
 
 ## ⬇️ التحديث الذاتي (كيف يعمل؟)
 
@@ -145,3 +165,4 @@ node scripts/gen-reciters.mjs
 <div align="center">
 صدق الله العظيم — صنع بإتقان من عمر 🌟
 </div>
+
