@@ -529,6 +529,7 @@ export default function QuranApp() {
                 <div dir="ltr" className="flex justify-center gap-4 text-sm underline underline-offset-4 flex-wrap">
                   <a className="py-3" href="https://gravatar.com/omar705fd1fea64" target="_blank" rel="me noopener noreferrer">Gravatar ↗</a>
                   <a className="py-3" href="https://github.com/sovereignempirex-ux" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                  <a className="py-3" href="https://bsky.app/profile/vanitasx000.bsky.social" target="_blank" rel="me noopener noreferrer">Bluesky ↗</a>
                   <a className="py-3" href="https://vanitasx.com/" target="_blank" rel="noopener noreferrer">VanitasX ↗</a>
                 </div>
               </div>
