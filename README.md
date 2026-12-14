@@ -15,9 +15,9 @@ Arabic Quran reader for web, Windows and Android with recitation, tafsir and rea
 
 </div>
 
-## مكتبة المعرفة · 2.9.0
+## مكتبة المعرفة · 2.9.1
 
-[تنزيل أندرويد التجريبي](https://quran.vanitasx.com/Quran-2.9.0-debug.apk) · [الموقع البديل](https://quran.vanitasbot.my.id/) · [ملف المطوّر](https://gravatar.com/omar705fd1fea64)
+[تنزيل أندرويد التجريبي](https://quran.vanitasx.com/Quran-2.9.1-debug.apk) · [الموقع البديل](https://quran.vanitasbot.my.id/) · [ملف المطوّر](https://gravatar.com/omar705fd1fea64)
 
 افتح **مكتبة المعرفة** من الصفحة الرئيسية أو فهرس السور. تُجلب النصوص عند الطلب، ويظل رابط الناشر متاحًا إذا تعذّر التحميل.
 
@@ -30,11 +30,11 @@ Arabic Quran reader for web, Windows and Android with recitation, tafsir and rea
 <details>
 <summary>التحقق من حزمة أندرويد التجريبية</summary>
 
-Android 6+ · com.quran.alshamela · versionCode 290 · Debug
+Android 6+ · com.quran.alshamela · versionCode 291 · Debug
 
 SHA-256
 
-`1ecbfeabee1d082a99a2326bf19db8b7d05869150805c2a475e9c796ba7246b5`
+`26bed48c29736492eb45c747cc853ac3f4522e9923a40f53b56d6533129ae1d6`
 
 </details>
 
@@ -180,5 +180,6 @@ node scripts/gen-reciters.mjs
 <div align="center">
 صدق الله العظيم — صنع بإتقان من عمر 🌟
 </div>
+
 
 

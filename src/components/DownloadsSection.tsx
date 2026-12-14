@@ -105,7 +105,7 @@ export default function DownloadsSection() {
       {/* البطاقات */}
       <div className="grid sm:grid-cols-3 gap-4">
         {entries.map((e) => {
-          const st = e.kind === "apk" ? { ok: true, sizeMB: 5967618 } : status[e.file];
+          const st = e.kind === "apk" ? { ok: true, sizeMB: 6123266 } : status[e.file];
           const pending = checking && e.kind !== "apk";
           const available = !pending && st?.ok;
           return (
@@ -192,4 +192,5 @@ export default function DownloadsSection() {
     </div>
   );
 }
+
 

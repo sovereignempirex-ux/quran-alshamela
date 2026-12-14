@@ -77,11 +77,12 @@ export default function Splash({ onEnter }: SplashProps) {
         </div>
 
         <p className="text-[10px] text-[var(--muted)] opacity-40 mt-6" dir="ltr">
-          v2.9.0
+          v2.9.1
         </p>
       </div>
     </div>
   );
 }
+
 
 

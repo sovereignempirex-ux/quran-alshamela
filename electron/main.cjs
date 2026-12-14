@@ -27,7 +27,7 @@ function servableDir() {
   try {
     const cur = JSON.parse(fs.readFileSync(VERSION_FILE, "utf8"));
     const dir = path.join(UPD_DIR, "webapp-" + String(cur.version).replace(/[^0-9.]/g, ""));
-    if (fs.existsSync(path.join(dir, "index.html"))) return dir;
+    if (isNewer(String(cur.version), app.getVersion()) && fs.existsSync(path.join(dir, "index.html"))) return dir;
   } catch {
     /* لا يوجد تحديث سابق */
   }
@@ -302,3 +302,4 @@ app.on("window-all-closed", () => {
 app.on("activate", () => {
   if (BrowserWindow.getAllWindows().length === 0) createWindow();
 });
+
