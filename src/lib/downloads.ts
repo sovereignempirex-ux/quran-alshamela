@@ -57,14 +57,14 @@ export function downloadEntries(): DownloadEntry[] {
     ),
     entry(
       {
-        title: "تطبيق أندرويد (APK)",
-        desc: "ثبّت على هاتفك — فعّل «التثبيت من مصادر غير معروفة» عند التثبيت.",
+        title: "أندرويد 2.9.0 · APK",
+        desc: "نسخة تجريبية تشمل مكتبة المعرفة وترجمة الآيات.",
         icon: "🤖",
         kind: "apk",
         note: "أندرويد 6.0 وما فوق",
         approxMB: "≈5 MB",
       },
-      `Quran-AlShamela-v${APP_VERSION}-debug.apk`
+      `Quran-2.9.0-debug.apk`
     ),
   ];
 }
@@ -79,7 +79,9 @@ export function isExternalDownload(file: string): boolean {
 }
 
 export function downloadUrl(file: string): string {
+  if (file === "Quran-2.9.0-debug.apk") return "/" + file;
   // GitHub Release يستبدل المسافات بالنقاط في أسماء ملفات المرفقات
   const urlName = file.replace(/\s+/g, ".");
   return `https://github.com/${GIT_USER}/${GIT_REPO}/releases/download/v${APP_VERSION}/${urlName}`;
 }
+

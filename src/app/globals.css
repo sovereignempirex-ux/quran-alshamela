@@ -559,3 +559,26 @@ mark.quran-hit {
   background: var(--gold);
   color: var(--dark, #0d1421);
 }
+
+.library-panel {
+  background: linear-gradient(115deg, var(--gold-soft), transparent 55%), var(--panel-solid);
+}
+.library-panel summary { list-style: none; }
+.library-panel summary::-webkit-details-marker { display: none; }
+.library-panel summary::before {
+  content: "+";
+  float: left;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: var(--gold-soft);
+  font: 1.5rem Arial;
+}
+.library-panel[open] summary::before { content: "−"; }
+.library-panel option { color: var(--text); background: var(--panel-solid); }
+:where(button, a, summary, select):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}

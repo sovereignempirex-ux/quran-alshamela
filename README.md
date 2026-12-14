@@ -5,7 +5,7 @@
 
 **اقرأ القرآن الكريم، واستمع إلى تلاوته، وتابع ختمتك من مكان واحد.**
 
-[افتح المصحف](https://quran-alshamela.vercel.app/) · [حمّل التطبيق](https://github.com/sovereignempirex-ux/quran-alshamela/releases) · [أبلغ عن مشكلة](https://github.com/sovereignempirex-ux/quran-alshamela/issues)
+[افتح المصحف](https://quran.vanitasx.com/) · [حمّل التطبيق](https://github.com/sovereignempirex-ux/quran-alshamela/releases) · [أبلغ عن مشكلة](https://github.com/sovereignempirex-ux/quran-alshamela/issues)
 
 ![Next.js](https://img.shields.io/badge/Next.js-14-0d1421?logo=nextdotjs)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
@@ -15,6 +15,29 @@ Arabic Quran reader for web, Windows and Android with recitation, tafsir and rea
 
 </div>
 
+## مكتبة المعرفة · 2.9.0
+
+[تنزيل أندرويد التجريبي](https://quran.vanitasx.com/Quran-2.9.0-debug.apk) · [الموقع البديل](https://quran.vanitasbot.my.id/) · [ملف المطوّر](https://gravatar.com/omar705fd1fea64)
+
+افتح **مكتبة المعرفة** من الصفحة الرئيسية أو فهرس السور. تُجلب النصوص عند الطلب، ويظل رابط الناشر متاحًا إذا تعذّر التحميل.
+
+| المصدر | ما يمكنك قراءته |
+| --- | --- |
+| [QuranEnc](https://quranenc.com/ar/browse/english_saheeh/1) | اختر السورة والآية لعرض ترجمة المعاني الإنجليزية داخل التطبيق. |
+| [HadeethEnc](https://hadeethenc.com/ar/browse/hadith/5913) | اقرأ شرح حديث «خيركم من تعلم القرآن وعلمه» وانتقل إلى الموسوعة. |
+| [IslamHouse](https://islamhouse.com/ar/books/229635) | افتح كتاب التفسير الميسر أو تصفّح الكتب والمقالات والصوتيات لدى الناشر. |
+
+<details>
+<summary>التحقق من حزمة أندرويد التجريبية</summary>
+
+Android 6+ · com.quran.alshamela · versionCode 290 · Debug
+
+SHA-256
+
+`1ecbfeabee1d082a99a2326bf19db8b7d05869150805c2a475e9c796ba7246b5`
+
+</details>
+
 ## دليل المكتبة
 
 | للوصول إلى | الخطوات |
@@ -22,14 +45,6 @@ Arabic Quran reader for web, Windows and Android with recitation, tafsir and rea
 | سورة محددة | افتح فهرس السور واكتب الاسم أو الرقم، مثل «الفاتحة» أو «١» |
 | ما تبقّى من الختمة | اختر «المتبقية» لمراجعة السور التي لم تسجّل إتمامها |
 | سورك المفضلة | اضغط على القلب بجانب السورة ثم اختر «المفضلة» |
-
-### مصادر المكتبة
-
-تفتح هذه الروابط المواد على مواقع الناشرين الأصليين.
-
-- [QuranEnc.com](https://quranenc.com/ar/home) — ترجمة معاني السورة المختارة وتصفّح اللغات الأخرى.
-- [HadeethEnc.com](https://hadeethenc.com/ar/home) — شروح الأحاديث النبوية وترجماتها.
-- [IslamHouse.com](https://islamhouse.com/ar/) — كتب ومقالات ومواد صوتية.
 
 <details>
 <summary>تفاصيل الميزات وسجل إصدار 2.8.0</summary>
@@ -110,16 +125,16 @@ Arabic Quran reader for web, Windows and Android with recitation, tafsir and rea
 - **Next.js 14 (تصدير ثابت)** — كل الحزم تُبنى من نفس `out\`
 - **إلكترون** — نافذة سطح المكتب تخدم الموقع داخلياً على `127.0.0.1:{port}`
 - **Capacitor** — تطبيق أندرويد الأصلي
-- **المصادر:** quran.com + alquran.cloud + aladhan.com + mp3quran
+- **مصادر إضافية** quran.com + alquran.cloud + aladhan.com + mp3quran
 
-## 📥 التنزيل (إصدار v2.8.0)
+## أرشيف التنزيلات · 2.8.0
 
 من [صفحة الإصدارات](https://github.com/sovereignempirex-ux/quran-alshamela/releases) تجد:
 - **Quran-AlShamela.Setup.2.8.0.exe** — المثبّت الكامل لويندوز (~115MB)
 - **Quran-AlShamela.2.8.0.exe** — نسخة محمولة تعمل دون تثبيت (مناسبة لِومضات USB)
 - **Quran-AlShamela-v2.8.0-debug.apk** — أندرويد 6.0+
 
-أو من قسم **📥 تنزيل التطبيق** في [الموقع](https://quran-alshamela.vercel.app)
+أو من قسم **📥 تنزيل التطبيق** في [الموقع](https://quran.vanitasx.com)
 
 ## 🛠 التطوير
 
@@ -165,4 +180,5 @@ node scripts/gen-reciters.mjs
 <div align="center">
 صدق الله العظيم — صنع بإتقان من عمر 🌟
 </div>
+
 

@@ -27,13 +27,14 @@ export default function Splash({ onEnter }: SplashProps) {
 
   return (
     <div
-      className="fixed inset-0 z-[1000] flex flex-col items-center justify-center text-center px-6"
+      className="fixed inset-0 z-[1000] overflow-y-auto flex flex-col items-center text-center px-4 py-8"
       style={{
         background:
-          "radial-gradient(1200px 600px at 50% -10%, rgba(26,35,126,0.85), transparent), radial-gradient(900px 500px at 80% 110%, rgba(0,188,212,0.12), transparent), var(--bg)",
+          "radial-gradient(1200px 600px at 50% -10%, var(--gold-soft), transparent), radial-gradient(900px 500px at 80% 110%, rgba(0,188,212,0.12), transparent), var(--bg)",
       }}
     >
-      <div className="fade-in-up">
+      <div className="fade-in-up my-auto w-full max-w-2xl rounded-[2rem] border border-[var(--border)] bg-[var(--panel)] px-4 py-8 sm:p-12">
+        <img className="mx-auto mb-6 rounded-2xl" alt="" width="74" height="74" src="/icon.png" />
         <div className="bismillah !mb-4">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
 
         <h1 className="splash-title">القرآن الكريم</h1>
@@ -41,7 +42,7 @@ export default function Splash({ onEnter }: SplashProps) {
           مصحف الشاملة الإلكتروني
         </p>
         <p className="text-sm text-[var(--muted)] opacity-75 mb-8">
-          تلاوات • تفسير • ذكاء اصطناعي • تسميع صوتي • أذكار — في تطبيق واحد
+          قراءة وتلاوة · ترجمة المعاني · شرح الحديث
         </p>
 
         <button
@@ -59,7 +60,7 @@ export default function Splash({ onEnter }: SplashProps) {
             cursor: "pointer",
           }}
         >
-          دخول المصحف ✨
+          دخول المصحف
         </button>
 
         {/* تلميح دوّار */}
@@ -67,7 +68,7 @@ export default function Splash({ onEnter }: SplashProps) {
           {TIPS[tip]}
         </p>
 
-        <div className="mt-8 flex items-center justify-center gap-6 text-xs text-[var(--muted)] opacity-70">
+        <div className="mt-8 flex items-center justify-center gap-3 sm:gap-6 text-xs text-[var(--muted)] opacity-70">
           <span>{toEasternNumbers(114)} سورة</span>
           <span className="text-[var(--gold)]">✦</span>
           <span>{toEasternNumbers(6236)} آية</span>
@@ -76,10 +77,11 @@ export default function Splash({ onEnter }: SplashProps) {
         </div>
 
         <p className="text-[10px] text-[var(--muted)] opacity-40 mt-6" dir="ltr">
-          v2.6.0 · صفر تتبّع · يعمل من جهازك
+          v2.9.0
         </p>
       </div>
     </div>
   );
 }
+
 

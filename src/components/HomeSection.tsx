@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { LastRead, SectionId } from "@/lib/types";
 import { fetchVerseOfDay } from "@/lib/api";
+import LibrarySources from "./LibrarySources";
 import PrayerTimesCard from "@/components/PrayerTimesCard";
 import KhatmaCard from "@/components/KhatmaCard";
 import KhatmaPlanCard from "@/components/KhatmaPlanCard";
@@ -123,6 +124,27 @@ export default function HomeSection({
         </div>
       </div>
 
+      <LibrarySources />
+      {/* اختيار سريع */}
+      {isVisible("quick") && (
+        <div className="rounded-3xl p-3 sm:p-5">
+        <h3 className="section-title !text-xl mb-4">سور للقراءة السريعة</h3>
+        <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
+          {quickPick.map((s) => (
+            <button
+              key={s.n}
+              onClick={() => onOpenSurah(s.n)}
+              className="rounded-2xl py-4 bg-[var(--panel)] border border-[var(--border)] hover:border-[var(--gold)] transition-colors"
+            >
+              <span className="block font-headings text-xl font-bold">
+                {s.name}
+              </span>
+              <span className="text-[10px] text-[var(--muted)]">سورة {s.n}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      )}
       {/* زر تخصيص الصفحة الرئيسية */}
       <div className="flex justify-end">
         <button aria-expanded={customize} className="btn-ghost !py-3 !px-4 text-sm" onClick={() => setCustomize((v) => !v)}>
@@ -227,28 +249,9 @@ export default function HomeSection({
         </div>
       )}
 
-      {/* اختيار سريع */}
-      {isVisible("quick") && (
-        <div className="card !p-6">
-        <h3 className="section-title !text-xl mb-4">⚡ فتح سريع</h3>
-        <div className="grid grid-cols-3 md:grid-cols-6 gap-3">
-          {quickPick.map((s) => (
-            <button
-              key={s.n}
-              onClick={() => onOpenSurah(s.n)}
-              className="card card-hover text-center !py-4 cursor-pointer"
-            >
-              <span className="block font-headings text-lg font-bold text-[var(--gold)]">
-                {s.name}
-              </span>
-              <span className="text-[10px] text-[var(--muted)]">سورة {s.n}</span>
-            </button>
-          ))}
-        </div>
-      </div>
-      )}
     </div>
   );
 }
+
 
 

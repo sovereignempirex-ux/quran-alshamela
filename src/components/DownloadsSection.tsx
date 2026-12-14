@@ -105,8 +105,9 @@ export default function DownloadsSection() {
       {/* البطاقات */}
       <div className="grid sm:grid-cols-3 gap-4">
         {entries.map((e) => {
-          const st = status[e.file];
-          const available = !checking && st?.ok;
+          const st = e.kind === "apk" ? { ok: true, sizeMB: 5967618 } : status[e.file];
+          const pending = checking && e.kind !== "apk";
+          const available = !pending && st?.ok;
           return (
             <div key={e.file} className="card !rounded-3xl flex flex-col items-center text-center !p-6">
               <p className="text-4xl mb-3">{e.icon}</p>
@@ -114,7 +115,7 @@ export default function DownloadsSection() {
               <p className="text-xs text-[var(--muted)] mt-2 flex-1 leading-5">{e.desc}</p>
 
               <p className="mt-3 text-[11px] text-[var(--muted)] opacity-80">
-                {checking
+                {pending
                   ? "جاري التحقق..."
                   : available
                     ? st?.sizeMB
@@ -134,7 +135,7 @@ export default function DownloadsSection() {
                 </a>
               ) : (
                 <button className="btn-ghost mt-4 !w-full !py-2.5 text-sm" disabled style={{ opacity: 0.5 }}>
-                  {checking ? "⏳ جاري الفحص" : "🚫 غير متاح"}
+                  {pending ? "⏳ جاري الفحص" : "🚫 غير متاح"}
                 </button>
               )}
 
@@ -178,10 +179,10 @@ export default function DownloadsSection() {
         <p className="font-headings text-[var(--gold)] font-bold mb-3">📌 تعليمات سريعة</p>
         <ol className="list-decimal ps-6 space-y-2 text-[var(--muted)]">
           <li>
-            <b className="text-[var(--gold)]">ويندوز:</b> شغّل «مثبّت ويندوز» واتبع الخطوات — أو استخدم «النسخة المحمولة» دون تثبيت. إذا ظهر تحذير SmartScreen اضغط «معلومات أكثر ← تشغيل على أي حال» (الملف موقّع ذاتياً).
+            <b className="text-[var(--gold)]">ويندوز:</b> شغّل «مثبّت ويندوز» واتبع الخطوات — أو استخدم «النسخة المحمولة» دون تثبيت.
           </li>
           <li>
-            <b className="text-[var(--gold)]">أندرويد:</b> من ملف APK اضغط «تثبيت» ووافق على تنبيه الحماية «التثبيت من مصادر غير معروفة» لجهازك.
+            <b className="text-[var(--gold)]">أندرويد:</b> هذه نسخة تجريبية. تحقّق من بصمة الملف في المستودع قبل التثبيت.
           </li>
           <li>
             <b className="text-[var(--gold)]">دون إنترنت:</b> التطبيق يحفظ كل سورة أو تفسير تفتحه في الذاكرة المحلية، فتعود إليها فوراً حتى بلا نت، ثم تتجدد تلقائياً عند رجوع الاتصال.
@@ -191,3 +192,4 @@ export default function DownloadsSection() {
     </div>
   );
 }
+
