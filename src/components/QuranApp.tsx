@@ -212,6 +212,14 @@ export default function QuranApp() {
     []
   );
 
+  useEffect(() => {
+    const id = Number(new URLSearchParams(location.search).get("surah"));
+    if (Number.isInteger(id) && id >= 1 && id <= 114) {
+      setEntered(true);
+      void openSurah(id);
+    }
+  }, [openSurah]);
+
   // == التشغيل والصوت ==
   const togglePlay = useCallback(() => {
     const audio = audioRef.current;
@@ -609,4 +617,5 @@ export default function QuranApp() {
     </>
   );
 }
+
 

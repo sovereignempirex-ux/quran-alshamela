@@ -64,6 +64,8 @@ export default function Splash({ onEnter }: SplashProps) {
           دخول المصحف
         </button>
 
+        <a href="/surah" className="block mt-5 text-sm underline underline-offset-4">فهرس سور القرآن الكريم مكتوبة</a>
+
         {/* تلميح دوّار */}
         <p key={tip} className="fade-in-up text-xs text-[var(--muted)] mt-8 opacity-80 max-w-md mx-auto">
           {TIPS[tip]}
@@ -84,6 +86,7 @@ export default function Splash({ onEnter }: SplashProps) {
     </div>
   );
 }
+
 
 
 

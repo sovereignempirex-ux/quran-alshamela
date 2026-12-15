@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   applicationName: "مصحف الشاملة",
   alternates: { canonical: site },
   openGraph: {
-    type: "website", siteName: "مصحف الشاملة", locale: "ar_AR",
+    type: "website", siteName: "مصحف الشاملة", locale: "ar_EG",
     title, description, url: site,
     images: [{ url: "/icon.png", alt: "شعار مصحف الشاملة" }],
   },
@@ -86,5 +86,6 @@ export default function RootLayout({
     </html>
   );
 }
+
 
 
